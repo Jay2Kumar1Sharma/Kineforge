@@ -1,0 +1,9 @@
+{
+  "title": "TODO", "brand": "", "look": "2d", "formats": ["9x16"], "fps": 30, "bpm": 120,
+  "music": { "style": "punchy" }, "goal": "TODO", "claims": [],
+  "scenes": [
+    { "id": "hook", "type": "chat", "beats": 6, "tone": "dark", "lines": ["TODO first line", "*TODO second.*"], "window": "TODO", "message": "TODO", "reply": "TODO" },
+    { "id": "steps", "type": "steps", "beats": 7, "tone": "light", "lines": ["TODO"], "items": ["TODO", "TODO", "TODO"] },
+    { "id": "end", "type": "logo", "beats": 5, "tone": "brand", "tagline": "TODO", "cta": "TODO" }
+  ]
+}

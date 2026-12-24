@@ -1,0 +1,67 @@
+# Playbook: what works, and how to choose
+
+Researched 24 Dec 2026. Re-check once a quarter: this changes fast.
+
+## What the evidence says
+Strongest source: Doomers AI's study of 3,154 launch videos on X in 2026. Figures compare views after adjusting for follower count.
+
+| Finding | Figure | What to do |
+|---|---|---|
+| Opening on the product working is the baseline to beat | Logo first 0.68x, problem line first 0.68x, face to camera 0.64x | Show the product doing something in frame one |
+| Clear lengths win | 15 s or less 1.76x; 61-120 s 1.64x; compared with 31-60 s | Go short, or go properly long |
+| Showing the product interface helps | 1.20x | Rebuild the real screen, simplified |
+| Raw screen recordings hurt | 0.73x | Never paste a plain recording |
+| Polish pays | Fully produced 1.50x against half-polished | Check every still |
+| Humour helps | 1.36x | Use it if it fits the brand's tone |
+| Captions and an end call to action | No clear effect on views | Keep them for clarity and clicks, not reach |
+
+- Mindcase's X data disagrees a little on length: videos beat the account's usual views more often as length rises to about 45-60 s. Both agree that 15-30 s is not a sweet spot on X.
+- Meta reports 34.5% lower cost per result for vertical video with sound and text in the safe zone, against image ads on Reels.
+- TikTok reports that 90% of ad recall is won in the first six seconds.
+- **2D or 3D: no solid evidence that either gets more views.** Choose by product, below.
+
+Limits: these are correlations. The X studies cover launches, not paid ads, and include paid reach. Mindcase judges that 57% of launch videos above 10 million views look bought, so never copy a style just because its view count is huge. Many "3D ads boost sales by X%" articles gave no checkable source and were ignored.
+
+## Choosing the look
+| Product | Look |
+|---|---|
+| Software, service, finance, education | `2d`, or `3d` for a launch or premium feel |
+| Physical product | `3d` with the real product model or photos. Needs a new scene type; see STATUS.md |
+| Many quick variations to test | `2d`: renders several times faster |
+| Playful or budget brand | `2d` with bold colour |
+| Premium or technical brand | `3d` |
+
+## Choosing length and shape
+| Placement | Length | Format |
+|---|---|---|
+| Reels, TikTok, Shorts ad | 12-15 s | 9x16 |
+| Feed ad | 12-15 s | 4x5 |
+| X or LinkedIn launch | 45-90 s | 16x9 or 4x5 |
+| Website hero | 10-15 s | 16x9 |
+
+## Structure for 15 seconds at 120 beats a minute (30 beats)
+1. **Product working** plus one line saying what it is. 6 beats. Readable in frame one.
+2. **How it works**, 3-6 short items. 7-8 beats.
+3. **The proof**: one number or comparison. 5 beats.
+4. **The objection answered**. 5 beats.
+5. **Logo, one line, one action.** 6 beats. Hold the last text for 2 seconds.
+
+For 45-90 s: same order, with two or three "how it works" scenes and real screenshots.
+
+## Craft
+- One idea per scene. Headlines: two lines, about 18 characters each, plain words.
+- Reading time: half a second plus 0.3 s a word.
+- Keep one constant theme through a film (`theme` in the storyboard). Make scenes feel new through different objects and camera moves, not background changes.
+- Highlight one phrase per headline, the one that carries the meaning.
+- Say what the viewer gets, not what the company feels. No hype words.
+- Music: `sleek` for calm and premium, `punchy` for general, `bold` for loud and youthful.
+
+## Testing
+Make 3 versions that differ only in the first scene. Keep the winner's hook, then test the next element.
+
+## Sources
+- https://doomers.ai/research/launch-video-study-2026 (sells launch distribution)
+- https://mindcase.co/library/x-launches
+- https://www.representstudio.com/blog/motion-graphics-examples
+- https://www.facebook.com/business/ads/facebook-instagram-reels-ads
+- https://ads.tiktok.com/business/en-US/blog/creative-best-practices-top-performing-ads

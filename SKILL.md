@@ -1,0 +1,35 @@
+---
+name: kineforge
+description: Turns a rough idea or a website into a finished motion-graphics video (MP4) with original music, in 2D or 3D. Use whenever someone wants a video ad, reel, short, launch film, product promo or animated explainer for a brand or product, asks to turn a website or idea into a video, or wants to change a video made with Kineforge or trim, resize, join or re-score an MP4. Not for filmed footage or AI-generated live-action clips.
+license: MIT
+---
+
+# Kineforge
+
+You write a storyboard; the bundled engine renders it to video. You never draw frames by hand.
+
+## Set up once per session
+The skill's own folder may be read-only or replaced by an update, so work in a copy.
+
+1. If the current folder already contains `kineforge.mjs`, use it as it is. Otherwise copy this skill's folder to `kineforge/` in the working folder, without overwriting an existing `workspace/`.
+2. In that copy, run `npm install` (Node 22.19 or newer; about 600 MB, a few minutes), then `node kineforge.mjs doctor`.
+3. If an install is blocked, say which site was refused and stop. Do not work around network rules.
+
+Rendering needs Chrome or Chromium. `doctor` says if it is missing.
+
+## Make the video
+Read `AGENTS.md` in the copy and follow it. It gives the reading order, steps and rules. In short:
+
+1. **Research** the brand's website and save `research.md` with a source for every fact. Rendering is refused without it.
+2. **Settings:** offer the choices in `agent/OPTIONS.md`, always with "auto". Show the plan and wait for a yes.
+3. **Storyboard**, then `check` until nothing says STOP.
+4. **Stills:** look at each one yourself, show them, and wait for a yes. This catches mistakes before the slow step.
+5. **Final render.** 3D can take 6 to 17 minutes without a graphics card, so say so first and run it in a way that will not time out. 2D is far quicker.
+6. Give the person the MP4 from the ad's `output/` folder.
+
+If the working folder is temporary, also give the person their `workspace/` as a ZIP, so they can edit the video later.
+
+## Things people regret
+- Invented numbers, quotes or customers. Every claim needs a source.
+- Redrawn or partial logos. Use the brand's complete logo file.
+- Changing colours or theme halfway through a film.

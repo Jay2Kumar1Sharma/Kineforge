@@ -1,0 +1,8 @@
+{
+  "name": "kineforge",
+  "description": "Kineforge: turn an idea into a finished video",
+  "owner": { "name": "Jay2Kumar1Sharma" },
+  "plugins": [
+    { "name": "kineforge", "source": "./", "description": "Turn a one-line idea into a finished 2D or 3D motion-graphics video with original music." }
+  ]
+}

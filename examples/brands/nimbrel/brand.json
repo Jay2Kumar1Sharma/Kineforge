@@ -1,0 +1,30 @@
+{
+  "name": "Nimbrel",
+  "url": "nimbrel.example",
+  "source": "Made-up demo brand, only for testing that kits swap cleanly",
+  "product": "software",
+  "tone": "warm, friendly, light humour",
+  "bannedWords": [],
+  "logo": "assets/logo.svg",
+  "colors": {
+    "dark": "#2A1A3E",
+    "light": "#FFF6EC",
+    "brand": "#5B2EE5",
+    "bright": "#FF7A5C",
+    "accent": "#FFC93C"
+  },
+  "fonts": {
+    "display": "Outfit",
+    "body": "Outfit",
+    "ui": "Outfit"
+  },
+  "weights": {
+    "display": 800,
+    "body": 500,
+    "ui": 600
+  },
+  "tracking": -0.02,
+  "shape": "circle",
+  "radius": 44,
+  "demo": true
+}

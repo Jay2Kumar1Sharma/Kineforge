@@ -1,0 +1,9 @@
+node_modules/
+workspace/
+.env
+.build/
+drafts/
+stills/
+output/
+*.mp4
+.DS_Store

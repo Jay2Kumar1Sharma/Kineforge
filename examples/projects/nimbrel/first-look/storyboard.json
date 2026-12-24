@@ -1,0 +1,100 @@
+{
+  "title": "Nimbrel brand-swap test",
+  "brand": "nimbrel",
+  "look": "2d",
+  "formats": [
+    "9x16"
+  ],
+  "fps": 30,
+  "bpm": 120,
+  "music": {
+    "style": "bold"
+  },
+  "goal": "Test that a kit swap needs no template changes",
+  "claims": [
+    {
+      "text": "All figures are invented for a made-up brand",
+      "source": "Internal test, not for publishing"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "chat",
+      "beats": 6,
+      "tone": "dark",
+      "lines": [
+        "Your money,",
+        "*minus the panic.*"
+      ],
+      "window": "Nimbrel · Budget",
+      "message": "Can I afford a weekend away and still pay rent?",
+      "reply": "Checking your month",
+      "dots": 4
+    },
+    {
+      "id": "team",
+      "type": "steps",
+      "beats": 7,
+      "tone": "light",
+      "lines": [
+        "One question.",
+        "*Four quick checks.*"
+      ],
+      "items": [
+        "Income",
+        "Bills",
+        "Savings goal",
+        "Fun money"
+      ]
+    },
+    {
+      "id": "time",
+      "type": "counter",
+      "beats": 5,
+      "tone": "brand",
+      "lead": "Answer in",
+      "to": 9,
+      "unit": "sec",
+      "lines": [
+        "No spreadsheet",
+        "*required.*"
+      ]
+    },
+    {
+      "id": "control",
+      "type": "approve",
+      "beats": 5,
+      "tone": "dark",
+      "lines": [
+        "Nothing moves",
+        "*until you say so.*"
+      ],
+      "card": {
+        "title": "Weekend away",
+        "tag": "Trip",
+        "rows": [
+          [
+            "Set aside",
+            "$180"
+          ],
+          [
+            "Rent",
+            "Covered"
+          ]
+        ],
+        "button": "Do it",
+        "before": "Waiting",
+        "after": "Done"
+      }
+    },
+    {
+      "id": "end",
+      "type": "logo",
+      "beats": 7,
+      "tone": "bright",
+      "tagline": "A budget that talks back.",
+      "cta": "Try the demo"
+    }
+  ]
+}

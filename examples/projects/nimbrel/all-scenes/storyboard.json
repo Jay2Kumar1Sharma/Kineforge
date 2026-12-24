@@ -1,0 +1,308 @@
+{
+  "title": "Every scene type",
+  "brand": "nimbrel",
+  "look": "3d",
+  "theme": "dark",
+  "formats": [
+    "9x16"
+  ],
+  "fps": 30,
+  "bpm": 120,
+  "music": {
+    "style": "bold"
+  },
+  "placement": "any",
+  "goal": "Reference and test for every scene type",
+  "claims": [
+    {
+      "text": "All figures are invented for a made-up brand",
+      "source": "Internal demo, not for publishing"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "feed",
+      "type": "feed",
+      "beats": 13,
+      "lines": [
+        "Bills, sorted",
+        "*before breakfast.*"
+      ],
+      "heading": "Due this week",
+      "button": "Pay",
+      "done": "Paid",
+      "cards": [
+        {
+          "score": 4.8,
+          "title": "Electricity",
+          "meta": "Due Friday · $64",
+          "flag": "Lower than usual"
+        },
+        {
+          "score": 4.1,
+          "title": "Phone plan",
+          "meta": "Due Sunday · $25",
+          "flag": "Same as last month"
+        }
+      ],
+      "stages": [
+        "Check",
+        "Match",
+        "Pay",
+        "File"
+      ]
+    },
+    {
+      "id": "app",
+      "type": "app",
+      "beats": 11,
+      "lines": [
+        "Your money,",
+        "*minus the panic.*"
+      ],
+      "window": "Nimbrel · Budget",
+      "heading": "Ask anything",
+      "chips": [
+        "Rent",
+        "Food",
+        "Fun"
+      ],
+      "message": "Can I afford a weekend away and still pay rent?",
+      "stages": [
+        "Read",
+        "Check",
+        "Plan",
+        "Answer"
+      ]
+    },
+    {
+      "id": "chat",
+      "type": "chat",
+      "beats": 6,
+      "lines": [
+        "A budget",
+        "*that talks back.*"
+      ],
+      "window": "Nimbrel",
+      "message": "What changed this month?",
+      "reply": "Looking at it now",
+      "dots": 4
+    },
+    {
+      "id": "head",
+      "type": "headline",
+      "beats": 4,
+      "lines": [
+        "Budgets",
+        "*without*",
+        "the maths."
+      ],
+      "sub": "Ask it anything."
+    },
+    {
+      "id": "orbit",
+      "type": "orbit",
+      "beats": 8,
+      "finish": "glass",
+      "lines": [
+        "Everything",
+        "*in one place.*"
+      ],
+      "items": [
+        "Rent",
+        "Food",
+        "Bills",
+        "Travel",
+        "Savings",
+        "Fun"
+      ]
+    },
+    {
+      "id": "steps",
+      "type": "steps",
+      "beats": 8,
+      "lines": [
+        "One question.",
+        "*Four quick checks.*"
+      ],
+      "items": [
+        "Income",
+        "Bills",
+        "Savings goal",
+        "Fun money"
+      ]
+    },
+    {
+      "id": "wheel",
+      "type": "steps",
+      "style": "carousel",
+      "beats": 8,
+      "lines": [
+        "The same steps,",
+        "*every month.*"
+      ],
+      "items": [
+        "Reads your accounts",
+        "Spots the changes",
+        "Plans the month",
+        "Keeps you posted"
+      ]
+    },
+    {
+      "id": "count",
+      "type": "counter",
+      "beats": 5,
+      "lead": "Answer in",
+      "to": 9,
+      "unit": "sec",
+      "lines": [
+        "No spreadsheet",
+        "*required.*"
+      ]
+    },
+    {
+      "id": "approve",
+      "type": "approve",
+      "beats": 7,
+      "finish": "glass",
+      "lines": [
+        "Nothing moves",
+        "*until you say so.*"
+      ],
+      "card": {
+        "title": "Weekend away",
+        "tag": "Trip",
+        "rows": [
+          [
+            "Set aside",
+            "$180"
+          ],
+          [
+            "Rent",
+            "Covered"
+          ]
+        ],
+        "button": "Do it",
+        "before": "Waiting",
+        "after": "Done"
+      }
+    },
+    {
+      "id": "compare",
+      "type": "compare",
+      "beats": 7,
+      "lines": [
+        "Same month."
+      ],
+      "left": {
+        "label": "Before",
+        "value": "Guessing",
+        "items": [
+          "Notes app",
+          "Old receipts"
+        ]
+      },
+      "right": {
+        "label": "After",
+        "value": "Knowing",
+        "items": [
+          "One chat",
+          "Clear plan"
+        ]
+      }
+    },
+    {
+      "id": "chart",
+      "type": "chart",
+      "beats": 9,
+      "lines": [
+        "See where *it goes.*"
+      ],
+      "ask": "What did I spend most on?",
+      "prefix": "$",
+      "bars": [
+        [
+          "Rent",
+          900
+        ],
+        [
+          "Food",
+          410
+        ],
+        [
+          "Travel",
+          160
+        ],
+        [
+          "Fun",
+          90
+        ]
+      ],
+      "note": "Invented figures"
+    },
+    {
+      "id": "doc",
+      "type": "doc",
+      "beats": 10,
+      "lines": [
+        "Your plan,",
+        "*rewritten.*"
+      ],
+      "heading": "January",
+      "rows": [
+        [
+          " ",
+          "Rent $900"
+        ],
+        [
+          "-",
+          "Takeaways three times a week"
+        ],
+        [
+          "+",
+          "Takeaways once a week"
+        ],
+        [
+          "+",
+          "$60 more into savings"
+        ]
+      ],
+      "note": "You approve every change."
+    },
+    {
+      "id": "layers",
+      "type": "layers",
+      "beats": 7,
+      "finish": "glass",
+      "lines": [
+        "All of it,",
+        "*one view.*"
+      ],
+      "items": [
+        "Income",
+        "Bills",
+        "Savings"
+      ]
+    },
+    {
+      "id": "big",
+      "type": "big3d",
+      "beats": 6,
+      "text": "$60",
+      "lines": [
+        "saved",
+        "*without trying.*"
+      ],
+      "sub": "Invented figure"
+    },
+    {
+      "id": "end",
+      "type": "logo",
+      "beats": 8,
+      "finish": "glass",
+      "tagline": "A budget that talks back.",
+      "cta": "Try the demo",
+      "fine": "Made-up demo brand."
+    }
+  ]
+}

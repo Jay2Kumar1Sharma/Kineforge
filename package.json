@@ -1,0 +1,37 @@
+{
+  "name": "kineforge",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "dependencies": {
+    "@fontsource/archivo-black": "^5.0.0",
+    "@fontsource/bricolage-grotesque": "^5.3.2",
+    "@fontsource/commissioner": "^5.3.1",
+    "@fontsource/figtree": "^5.3.1",
+    "@fontsource/geist": "^5.3.1",
+    "@fontsource/geologica": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/inter": "^5.0.0",
+    "@fontsource/jetbrains-mono": "^5.0.0",
+    "@fontsource/outfit": "^5.0.0",
+    "@fontsource/source-serif-4": "^5.0.0",
+    "esbuild": "^0.28.0",
+    "ffmpeg-static": "^5.2.0",
+    "ffprobe-static": "^3.1.0",
+    "gsap": "3.15.0",
+    "hyperframes": "0.10.68",
+    "three": "^0.180.0"
+  },
+  "version": "0.1.0",
+  "description": "Turn a one-line idea into a finished motion-graphics video.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Jay2Kumar1Sharma/Kineforge.git"
+  },
+  "bin": {
+    "kineforge": "kineforge.mjs"
+  }
+}
