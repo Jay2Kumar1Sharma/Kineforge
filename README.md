@@ -2,19 +2,22 @@
 
 **Turn a one-line idea into a finished video.**
 
-Kineforge is a free, open-source skill for Claude and other AI agents. It researches your brand, writes the storyboard, and renders 2D or 3D motion graphics with original music.
+Kineforge is a free, open-source skill for Claude and other AI agents. It researches your brand, writes the storyboard, and renders vertical reels in 2D or 3D with original music: launches, events, offers, explainers, announcements, adverts and more.
 
 ![Scenes from the demo, for a made-up brand](docs/preview.jpg)
 
 *Frames from the bundled demo. Nimbrel is a made-up brand and its figures are invented.*
 
-> **Version 0.1, early release.** Tested on Linux only. Windows and macOS are not tested yet. See [STATUS.md](agent/STATUS.md).
+> **Version 0.2, early release.** Tested on Linux only. Windows and macOS are not tested yet. See [STATUS.md](agent/STATUS.md).
 
 ## What it does
 - **Researches first.** Reads your website and saves a source for every fact. It won't render without that.
-- **Lets you choose, or choose for you.** Length, look, theme, format, music and pace can each be left on auto, and it tells you why it picked what it did.
+- **Asks very little.** A few questions, each with an auto choice, and it tells you why it picked what it did. Background, music, sound levels and more are there if you want them.
+- **Fits the purpose.** 11 kinds of video, each with its own scenes and ending. It will not turn your event into a sales pitch.
+- **Tries several openings.** One storyboard can make a separate video for each first scene, so you can see which works.
 - **Shows stills before rendering,** so you catch mistakes early.
-- **15 scene types** in 2D or 3D: app screens, chat, charts, counters, steps, big 3D numbers, glass layers, logo endings and more.
+- **17 scene types** in 2D or 3D: app screens, event details, quotes, charts, counters, steps, big 3D numbers, glass layers, logo endings and more.
+- **Uses your graphics card** if it works, otherwise the processor.
 - **Original music and sound effects,** made on your computer and timed to the beat.
 - **Stays editable.** Change one line and render again. Every version is kept.
 
@@ -56,7 +59,7 @@ All commands: `node kineforge.mjs help`.
 Your brands, research and videos go in `workspace/`, which git ignores. To keep them somewhere else, set `KINEFORGE_HOME` to that folder. Rendering happens on the computer running it. Your AI agent or API provider still sees what you give it.
 
 ## How long does it take?
-On a two-core machine with no graphics card: about 30 seconds for a 15-second 2D video, 6 minutes for 15 seconds of 3D, and 14 to 17 minutes for 35 seconds of 3D.
+On a two-core machine with no graphics card: about 30 to 45 seconds for a 15-second 2D video, and about 3.3 minutes for 15 seconds of 3D. A graphics card should help, but that is not measured yet.
 
 ## Before you publish a video
 Check every claim, and make sure you may use the logo, fonts and screenshots in it.

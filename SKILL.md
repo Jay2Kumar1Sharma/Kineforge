@@ -1,6 +1,6 @@
 ---
 name: kineforge
-description: Turns a rough idea or a website into a finished motion-graphics video (MP4) with original music, in 2D or 3D. Use whenever someone wants a video ad, reel, short, launch film, product promo or animated explainer for a brand or product, asks to turn a website or idea into a video, or wants to change a video made with Kineforge or trim, resize, join or re-score an MP4. Not for filmed footage or AI-generated live-action clips.
+description: Turns a rough idea or a website into a finished motion-graphics video (MP4) with original music, in 2D or 3D. Use whenever someone wants a video ad, reel, short, launch film, product promo, event invite, offer, announcement, customer quote or animated explainer for a brand, product, event or project, asks to turn a website or idea into a video, or wants to change a video made with Kineforge or trim, resize, join or re-score an MP4. Not for filmed footage or AI-generated live-action clips.
 license: MIT
 ---
 
@@ -21,11 +21,11 @@ Rendering needs Chrome or Chromium. `doctor` says if it is missing.
 Read `AGENTS.md` in the copy and follow it. It gives the reading order, steps and rules. In short:
 
 1. **Research** the brand's website and save `research.md` with a source for every fact. Rendering is refused without it.
-2. **Settings:** offer the choices in `agent/OPTIONS.md`, always with "auto". Show the plan and wait for a yes.
+2. **Settings:** ask only what `agent/OPTIONS.md` marks "asked every time", always with "auto", then offer the rest in one line. Show the plan and wait for a yes. A video may be a launch, event, offer, explainer, announcement or anything else, so do not assume it is an advert.
 3. **Storyboard**, then `check` until nothing says STOP.
 4. **Stills:** look at each one yourself, show them, and wait for a yes. This catches mistakes before the slow step.
-5. **Final render.** 3D can take 6 to 17 minutes without a graphics card, so say so first and run it in a way that will not time out. 2D is far quicker.
-6. Give the person the MP4 from the ad's `output/` folder.
+5. **Final render.** 3D can take 3 to 10 minutes without a graphics card, so say so first and run it in a way that will not time out. 2D is far quicker.
+6. Give the person the MP4 from the video's `output/` folder.
 
 If the working folder is temporary, also give the person their `workspace/` as a ZIP, so they can edit the video later.
 

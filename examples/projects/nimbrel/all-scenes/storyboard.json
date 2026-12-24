@@ -17,6 +17,10 @@
     {
       "text": "All figures are invented for a made-up brand",
       "source": "Internal demo, not for publishing"
+    },
+    {
+      "text": "I stopped guessing and started sleeping.",
+      "source": "Invented for the demo"
     }
   ],
   "scenes": [
@@ -294,6 +298,43 @@
         "*without trying.*"
       ],
       "sub": "Invented figure"
+    },
+    {
+      "id": "when",
+      "type": "details",
+      "beats": 8,
+      "lines": [
+        "Try it",
+        "*in person.*"
+      ],
+      "day": "14",
+      "month": "March",
+      "rows": [
+        [
+          "When",
+          "Saturday, 6 pm"
+        ],
+        [
+          "Where",
+          "Old Mill Library"
+        ],
+        [
+          "Cost",
+          "Free"
+        ]
+      ]
+    },
+    {
+      "id": "said",
+      "type": "quote",
+      "beats": 10,
+      "lines": [
+        "In their",
+        "*own words.*"
+      ],
+      "quote": "I stopped guessing and started sleeping.",
+      "who": "Asha",
+      "role": "Invented customer"
     },
     {
       "id": "end",

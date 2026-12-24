@@ -1,23 +1,35 @@
 # Status
 
-Version 0.1.0, first public version. Keep this file neutral and current; it is not a diary.
+Version 0.2.0. Keep this file neutral and current; it is not a diary.
+
+## New in 0.2
+- Reels for any purpose: 11 video types with their own scene order, ending and length.
+- `choose` asks at most four things and offers the rest once.
+- New scenes: `details` (date, place, facts) and `quote`.
+- Several openings from one storyboard (`--openings`).
+- Music off, and separate music and effects levels.
+- The graphics card is used if it works (`--device`), with the processor as fallback.
+- 3D is about twice as fast without a graphics card.
+- Small print stays clear of the area apps cover.
+
+Coming from 0.1: your files in `workspace/` keep working. `placement`, `goal` and `formats` in an old `brief.json` are ignored.
 
 ## Tested on Linux
-- 2D and 3D from the same storyboard, constant themes, optional liquid glass.
-- Every scene type except `shot`, as stills in the 3D demo. `feed` and `doc` are untested in 2D, 4x5 and 16x9.
-- 9x16, 4x5 and 16x9. Built-in music and effects at about -14 LUFS.
-- Settings with auto, checks, versions, restore, MP4 editing.
+2D and 3D, all scene types except `shot` in 3D stills, settings with auto, checks, versions, openings, sound levels, MP4 editing.
 
 ## Not tested yet
-- Windows and macOS.
-- The API-key mode with a real provider (it passed against a stand-in server).
+- Windows and macOS, and any real graphics card.
+- `feed` and `doc` in 2D.
+- The API-key mode with a real provider.
 - `intake --site`.
 
 ## Limits
-- 3D is slow without a graphics card: about 6 minutes for 15 s, and 14-17 minutes for 35 s, on two cores at 30 fps. 2D takes about 30 seconds for 15 s.
+- Reels (9x16) only for now.
+- Only Latin letters. Hindi and other scripts need fonts that are not built in yet.
 - Product screens are simplified rebuilds. Label them "Example", and prefer real screenshots.
 
 ## Ideas for later
-- 3D scene for physical products (GLB model)
-- Voiceover and captions
-- Optional AI music
+- Natural voiceover with timed captions
+- Hindi and other languages
+- Photos, short clips and 3D product models
+- Scenes for people, prices and maps

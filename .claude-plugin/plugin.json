@@ -1,8 +1,10 @@
 {
   "name": "kineforge",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Turn a one-line idea into a finished 2D or 3D motion-graphics video with original music.",
-  "author": { "name": "Jay2Kumar1Sharma" },
+  "author": {
+    "name": "Jay2Kumar1Sharma"
+  },
   "repository": "https://github.com/Jay2Kumar1Sharma/Kineforge",
   "license": "MIT"
 }

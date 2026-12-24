@@ -24,7 +24,7 @@
     "hyperframes": "0.10.68",
     "three": "^0.180.0"
   },
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Turn a one-line idea into a finished motion-graphics video.",
   "license": "MIT",
   "repository": {

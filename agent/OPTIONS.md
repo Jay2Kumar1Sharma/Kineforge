@@ -1,27 +1,46 @@
-# What the user can tune
+# What the person can choose
 
-Everything below can be set by the person or left on **auto**. Choices are saved in `workspace/projects/<brand>/<ad>/brief.json`.
+Kineforge makes reels (vertical 9x16) for any purpose. Everything can be left on **auto**. Choices are saved in `workspace/projects/<brand>/<video>/brief.json`.
 
-**How to ask.** Offer these as short choices and always include "Auto (decide for me)". Ask at most four at a time, most important first: placement, length, look, theme. Never insist: if the person is unsure or skips one, set it to `auto`, then show what auto chose and why (`node kineforge.mjs plan <brand>/<ad>`). Never overwrite an explicit choice.
+## How to ask
+1. Start with the idea and the website or brand, if missing.
+2. Ask only the questions in **Asked every time**, each with "Auto (decide for me)". Skip any the person already answered. If the idea names the type ("webinar", "sale"), do not ask it.
+3. Then one line: "Want to change anything else?" Never go through the optional list unasked, but accept any of it whenever it comes up.
+4. Show the result of `node kineforge.mjs plan <brand>/<video>` in a few lines: the settings, the scenes, and why. The person can object to any of it.
 
-| Setting | Choices | What auto does |
+Never overwrite an explicit choice. If someone is unsure, use `auto`.
+
+## Asked every time
+| Setting | Choices | Auto |
 |---|---|---|
-| `idea`, `audience`, `message` | Free text | Taken from the brand's website and research |
-| `placement` | `reels`, `feed`, `launch`, `website` | `reels` |
-| `goal` | `signup`, `buy`, `learn`, `remember` | `signup`. Use the brand's own button wording |
-| `length` | 6 to 120 seconds | 15, or 60 for a launch |
-| `look` | `2d`, `3d` | The brand kit's `look` if set. Otherwise 3D for physical products, launches and websites; 2D for the rest |
-| `theme` | `dark`, `light`, `brand`, `bright`, `mixed` | The brand kit's `theme` if set. Otherwise dark for 3D, light for 2D |
+| `type` | `launch`, `event`, `offer`, `demo`, `explainer`, `news`, `testimonial`, `data`, `hiring`, `ad`, `other` | Worked out from the idea |
+| `length` | 5 to 120 seconds | 15 to 25, by type |
+| `look` | `2d`, `3d` | The brand kit's `look`. Otherwise 3D for launches and physical products, 2D for the rest |
+
+## Optional
+| Setting | Choices | Auto |
+|---|---|---|
+| `audience`, `message`, `action` | Free text. `action` is what viewers should do next, or `nothing` | From the research |
+| `theme` | `dark`, `light`, `brand`, `bright`, `mixed` | The brand kit's `theme`. Otherwise dark for 3D, light for 2D |
 | `glass` | `none`, `some`, `all` | Some scenes in 3D, none in 2D |
-| `formats` | `9x16`, `4x5`, `1x1`, `16x9` | The native shape for the placement |
-| `fps` | `30`, `60` | 30 |
-| `music` | `sleek`, `punchy`, `bold`, or a file in `workspace/music/` | `sleek` for dark 3D, otherwise `punchy` |
+| `music` | `sleek`, `punchy`, `bold`, `off`, or a file in the music folder | `sleek` for dark 3D, otherwise `punchy` |
+| `music-volume` | `low`, `normal`, `high` | `normal` |
+| `effects` | `off`, `low`, `normal`, `high` | `normal` |
 | `pace` | `calm`, `normal`, `fast` | `normal`, or `fast` with bold music |
+| `fps` | `30`, `60` | 30 |
+| `device` | `gpu`, `cpu` | The graphics card if it works, otherwise the processor |
 
-Order of authority: the person's choice, then a value already in the storyboard, then auto.
+## Decided by what the video needs
+Not asked: scene types and order, timing, the opening, transitions, camera, 3D objects, sound cues, small print, and which scenes get glass. `plan` lists them.
 
-Commands: `node kineforge.mjs choose <brand>/<ad>` asks each question (Enter means auto). `node kineforge.mjs choose <brand>/<ad> --length 30 --theme auto` sets some directly.
+## Always on
+Safe zone, sources for claims, complete logo, one theme per video, loudness, no black frames.
 
-Finer control, in `storyboard.json`: scene order and types, wording, beats per scene, `finish`, `tone`, `music.volume`, `music.offset`. In `brand.json`: colours, fonts, weights, corner radius, metal colour, 2D shape, `look` and `theme` defaults.
+## Commands
+    node kineforge.mjs choose <brand>/<video>                        asks the questions
+    node kineforge.mjs choose <brand>/<video> --type event --length 20 --music off
+    node kineforge.mjs plan <brand>/<video>
 
-`length`, `goal`, `audience` and `message` guide whoever writes the storyboard. The other settings are applied automatically at render time.
+Order of authority: the person's choice, then a value already in the storyboard, then auto. While the storyboard is still an untouched template, `choose` rebuilds it to match. After that it only changes settings, never your words.
+
+`type`, `length`, `audience`, `message` and `action` guide whoever writes the storyboard. The rest are applied automatically.

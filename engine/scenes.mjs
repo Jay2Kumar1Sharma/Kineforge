@@ -155,6 +155,24 @@ export const scenes = {
     },
     cues: (s, c) => { const m = s.rows.filter(r => r[0] !== ' ').length, gap = Math.max(.8, (c.d / c.B - 5) / m); return [{ at: c.B * .4, s: 'whoosh' }, ...Array.from({ length: m }, (_, i) => ({ at: c.B * (2.6 + i * gap), s: 'tick', p: i }))]; },
   },
+  details: {
+    html: s => `${lines(s.lines)}<div class="card det">${s.day ? `<div class="cal"><i>${esc(s.month)}</i><b>${esc(s.day)}</b></div>` : ''}<div class="rows">${(s.rows || []).map(r => `<div class="dr"><span>${esc(r[0])}</span><b>${esc(r[1])}</b></div>`).join('')}</div></div>${s.note ? `<p class="note">${esc(s.note)}</p>` : ''}`,
+    play(s, el, tl, t, c, H) {
+      const cal = el.querySelector('.cal'), at = c.first ? 0 : c.B * .5; H.words(el.querySelectorAll('.head .wi'), t, c); if (!c.first) H.up(el.querySelector('.card'), t + at);
+      if (cal) { tl.fromTo(cal, { rotationX: -80, transformPerspective: 900 }, { rotationX: 0, transformPerspective: 900, duration: .7, ease: 'back.out(1.6)' }, t + at + c.B * .5); H.soft(cal.querySelector('b'), t + at + c.B); }
+      el.querySelectorAll('.dr').forEach((r, i) => tl.fromTo(r, { x: 90, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: .5, ease: 'expo.out' }, t + at + c.B * (1.2 + i * .6))); H.soft(el.querySelector('.note'), t + at + c.B * (1.6 + (s.rows || []).length * .6));
+    },
+    cues: (s, c) => [{ at: c.B, s: 'hit' }, ...(s.rows || []).map((r, i) => ({ at: c.B * (1.7 + i * .6), s: 'tick', p: i }))],
+  },
+  quote: {
+    html: s => `${lines(s.lines)}<div class="card quo"><svg class="qm" viewBox="0 0 60 44"><path d="M0 44V26C0 10 9 2 24 0l3 7C18 10 14 15 14 21h12v23zM33 44V26C33 10 42 2 57 0l3 7c-9 3-13 8-13 14h12v23z"/></svg><p class="say">${String(s.quote).split(' ').map(w => `<span>${esc(w)}</span>`).join(' ')}</p><div class="by">${s.image ? `<img src="assets/${esc(s.image.split('/').pop())}" alt="">` : ''}<div><b>${esc(s.who)}</b>${s.role ? `<span>${esc(s.role)}</span>` : ''}</div></div></div>`,
+    play(s, el, tl, t, c, H) {
+      const w = el.querySelectorAll('.say span'), gap = Math.min(.16, (c.d - c.B * 4) / w.length); H.words(el.querySelectorAll('.head .wi'), t, c); if (!c.first) H.up(el.querySelector('.card'), t + c.B * .3);
+      tl.fromTo(el.querySelector('.qm'), { scale: 0, rotation: -20 }, { scale: 1, rotation: 0, duration: .5, ease: 'back.out(2)' }, t + c.B * .5);
+      tl.fromTo(w, { opacity: .16 }, { opacity: 1, duration: .25, stagger: gap }, t + c.B * .8); H.soft(el.querySelector('.by'), t + c.B * .8 + gap * w.length + .1);
+    },
+    cues: (s, c) => [{ at: c.B * .5, s: 'pop' }, { at: c.B * .8 + Math.min(.16, (c.d - c.B * 4) / String(s.quote).split(' ').length) * String(s.quote).split(' ').length, s: 'chime' }],
+  },
   compare: {
     html: s => `${lines(s.lines)}<div class="cmp">${['left', 'right'].map(k => `<div class="side ${k}"><h3>${esc(s[k].label)}</h3><strong>${esc(s[k].value)}</strong><ul>${(s[k].items || []).map(i => `<li>${esc(i)}</li>`).join('')}</ul></div>`).join('')}</div>`,
     play(s, el, tl, t, c, H) {

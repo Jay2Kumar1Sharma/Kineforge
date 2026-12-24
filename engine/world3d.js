@@ -16,8 +16,9 @@ window.WORLD = async (AD) => {
   const { scenes, brand, W, H, bpm } = AD, B = 60 / bpm, wide = W > H, C = brand.colors;
   const col = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, new THREE.Color(v)]));
   const canvas = document.getElementById('world');
-  const r = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
-  r.setPixelRatio(1); r.setSize(W, H, false); r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.12;
+  const r = new THREE.WebGLRenderer({ canvas, antialias: !AD.draft, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+  r.setPixelRatio(AD.draft ? .75 : 1); // drafts are rougher and much quicker
+  r.setSize(W, H, false); r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.12;
   const S = new THREE.Scene(), cam = new THREE.PerspectiveCamera(wide ? 38 : 52, W / H, .1, 80);
 
   // studio light: soft strips reflected in the glossy surfaces

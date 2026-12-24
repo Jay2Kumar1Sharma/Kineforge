@@ -26,27 +26,31 @@ Limits: these are correlations. The X studies cover launches, not paid ads, and 
 | Product | Look |
 |---|---|
 | Software, service, finance, education | `2d`, or `3d` for a launch or premium feel |
-| Physical product | `3d` with the real product model or photos. Needs a new scene type; see STATUS.md |
+| Physical product | `3d` with the real product model or photos. Needs a new scene type; see `STATUS.md` |
 | Many quick variations to test | `2d`: renders several times faster |
 | Playful or budget brand | `2d` with bold colour |
 | Premium or technical brand | `3d` |
 
-## Choosing length and shape
-| Placement | Length | Format |
-|---|---|---|
-| Reels, TikTok, Shorts ad | 12-15 s | 9x16 |
-| Feed ad | 12-15 s | 4x5 |
-| X or LinkedIn launch | 45-90 s | 16x9 or 4x5 |
-| Website hero | 10-15 s | 16x9 |
+## Structure by type
+The evidence above comes from adverts and product launches. Use it for those. For anything else, follow what the viewer came for.
 
-## Structure for 15 seconds at 120 beats a minute (30 beats)
-1. **Product working** plus one line saying what it is. 6 beats. Readable in frame one.
-2. **How it works**, 3-6 short items. 7-8 beats.
-3. **The proof**: one number or comparison. 5 beats.
-4. **The objection answered**. 5 beats.
-5. **Logo, one line, one action.** 6 beats. Hold the last text for 2 seconds.
+| Type | Scenes | Ending | Auto length |
+|---|---|---|---|
+| Launch | Product working, what is new, features, proof | Where to get it | 20 s |
+| Event | Name, date and place, what you get | Register, or save the date | 15 s |
+| Offer | The offer, what it covers, end date and conditions | Buy or visit | 15 s |
+| Demo | Interface entering, the task, the result | Try it | 20 s |
+| Explainer | Question, steps, comparison, takeaway | Learn more, or nothing | 25 s |
+| News or update | The news, before and after, what to do | Read more, or nothing | 15 s |
+| Customer story | The quote, one result | Name and logo | 15 s |
+| Numbers or report | Main number, chart, what it means | The source | 20 s |
+| Hiring | The role, facts, why join | Apply | 20 s |
+| Advert | Product working, how, proof, objection answered | One clear action | 15 s |
+| Anything else | Hook, points, close | Whatever fits | 15 s |
 
-For 45-90 s: same order, with two or three "how it works" scenes and real screenshots.
+`choose` and `new --type` lay these out for you. They are a start, not a rule: drop or add scenes to suit the content. When there is more time, add a scene rather than hold one longer.
+
+Not every video sells. Leave out the button when there is nothing to do next.
 
 ## Craft
 - One idea per scene. Headlines: two lines, about 18 characters each, plain words.

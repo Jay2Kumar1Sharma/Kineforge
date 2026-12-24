@@ -1,14 +1,17 @@
 #!/usr/bin/env node
 // One command for the whole pipeline. Run "node kineforge.mjs help".
-import fs from 'node:fs'; import path from 'node:path';
+import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'; import { spawn } from 'node:child_process';
 import { ROOT, WORK, DEMO, adDir, brandDir, FF, FP, FORMATS, run, load, build, read } from './engine/build.mjs';
 import { review } from './engine/check.mjs';
-import { OPTIONS, blank, parse, resolve, table, readBrief, briefPath } from './engine/options.mjs';
+import { OPTIONS, blank, isSetting, parse, resolve, table, readBrief, briefPath } from './engine/options.mjs';
+import { scaffold, TYPES } from './engine/types.mjs';
 process.env.HYPERFRAMES_NO_TELEMETRY = '1'; process.env.HYPERFRAMES_NO_UPDATE_CHECK = '1'; process.env.HYPERFRAMES_FFMPEG_PATH ??= FF; process.env.HYPERFRAMES_FFPROBE_PATH ??= FP;
 const HF = path.join(ROOT, 'node_modules/hyperframes/bin/hyperframes.mjs'), hfBin = fs.existsSync(HF) ? HF : path.join(ROOT, 'node_modules/hyperframes', Object.values(read(path.join(ROOT, 'node_modules/hyperframes/package.json')).bin)[0]);
+// runs the renderer, shows its output and hands it back, so we can tell which device it really used
+const film1 = a => new Promise((ok, no) => { const c = spawn(process.execPath, [hfBin, ...a], { stdio: ['ignore', 'pipe', 'pipe'] }); let t = ''; for (const s of [c.stdout, c.stderr]) s.on('data', d => { t = (t + d).slice(-60000); process.stdout.write(d); }); c.on('error', no); c.on('close', code => ok({ code, text: t })); });
 const hf = (a, o) => run(process.execPath, [hfBin, ...a], { stdio: o?.show ? 'inherit' : 'pipe', ...o });
 const [cmd = 'help', ...rest] = process.argv.slice(2), flags = {}, args = [];
-for (let i = 0; i < rest.length; i++) if (rest[i].startsWith('--')) { const k = rest[i].slice(2); flags[k] = rest[i + 1] && !rest[i + 1].startsWith('--') ? rest[++i] : true; } else args.push(rest[i]);
+for (let i = 0; i < rest.length; i++) if (rest[i].startsWith('--')) { const k = rest[i].slice(2).replace(/-(\w)/g, (_, c) => c.toUpperCase()); flags[k] = rest[i + 1] && !rest[i + 1].startsWith('--') ? rest[++i] : true; } else args.push(rest[i]);
 const die = m => { console.error('\n' + m); process.exit(1); }, rel = p => path.relative(ROOT, p).replaceAll('\\', '/');
 const fmts = p => flags.format ? String(flags.format).split(',') : p.sb.formats || ['9x16'], slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
 const need = (v, m) => v || die(m);
@@ -16,24 +19,34 @@ const nextVersion = p => { const o = path.join(p.dir, 'versions'); fs.mkdirSync(
 
 const commands = {
   async help() { console.log(`
-node kineforge.mjs doctor                           check this computer is ready
-node kineforge.mjs new-brand <brand>                start a brand kit (then see agent/BRANDS.md)
-node kineforge.mjs intake <brand> --site <url>      capture a website into the brand's source folder
-node kineforge.mjs intake <brand> --video <file>    read colours and stills from a finished video
-node kineforge.mjs new <brand>/<ad> [--from <brand>/<ad>]   start an ad, or copy one
-node kineforge.mjs choose <brand>/<ad>              pick your settings, or press Enter for auto
-node kineforge.mjs plan <brand>/<ad>                show every setting and why auto chose it
-node kineforge.mjs write <brand>/<ad> "<vague idea>"        draft research, brief and storyboard with any LLM (.env)
-node kineforge.mjs revise <brand>/<ad> "<change>"           change the storyboard with any LLM (.env)
-node kineforge.mjs check <brand>/<ad>               check wording, claims, timing and placeholders
-node kineforge.mjs stills <brand>/<ad>              one picture per scene, to approve before rendering
-node kineforge.mjs draft <brand>/<ad>               quick low-quality video
-node kineforge.mjs final <brand>/<ad>               finished video, saved as a new version
-node kineforge.mjs versions <brand>/<ad>            list versions;  restore <brand>/<ad> <n> brings one back
-node kineforge.mjs mp4 <trim|music|join|resize|speed> ...   edit any finished video
-node kineforge.mjs clean [<brand>/<ad>]             delete temporary build files
-Options: --format 9x16,4x5,1x1,16x9   --fps 60   --workers 2`); },
-  async doctor() { const v = process.versions.node.split('.').map(Number); console.log(`${v[0] > 22 || (v[0] === 22 && v[1] >= 19) ? 'OK ' : 'NO '} Node ${process.versions.node} (needs 22.19 or newer)`); const f = run(FF, ['-version'], { soft: true }); console.log(f.status === 0 ? 'OK  FFmpeg' : 'NO  FFmpeg: run "npm install" again'); hf(['doctor'], { show: true, soft: true }); },
+Make a video
+  node kineforge.mjs new-brand <brand>                 start a brand kit (then see agent/BRANDS.md)
+  node kineforge.mjs choose <brand>/<video>            answer a few questions; press Enter for auto
+  node kineforge.mjs plan <brand>/<video>              show every setting and why auto chose it
+  node kineforge.mjs check <brand>/<video>             check wording, claims, timing and placeholders
+  node kineforge.mjs stills <brand>/<video>            one picture per scene, to approve first
+  node kineforge.mjs draft <brand>/<video>             quick low-quality video
+  node kineforge.mjs final <brand>/<video>             finished video, saved as a new version
+
+Let an LLM write it (needs a key in .env)
+  node kineforge.mjs write <brand>/<video> "<idea>"    research and storyboard
+  node kineforge.mjs revise <brand>/<video> "<change>" change the storyboard
+
+More
+  node kineforge.mjs doctor                            check this computer is ready
+  node kineforge.mjs intake <brand> --site <url>       capture a website into the brand's source folder
+  node kineforge.mjs intake <brand> --video <file>     read colours and stills from a finished video
+  node kineforge.mjs new <brand>/<video> --type event  start from a type, or --from <brand>/<video> to copy one
+  node kineforge.mjs versions <brand>/<video>          list versions;  restore <brand>/<video> <n> brings one back
+  node kineforge.mjs mp4 <trim|music|join|resize|speed> ...   edit any finished video
+  node kineforge.mjs clean [<brand>/<video>]           delete temporary build files
+
+Types: ${Object.keys(TYPES).join(', ')}
+Options for stills, draft and final:
+  --openings            also make every other opening in the storyboard;  --opening <name> makes one
+  --device gpu|cpu      default: the graphics card if it works, otherwise the processor
+  --fps 60   --workers 2`); },
+  async doctor() { const v = process.versions.node.split('.').map(Number); console.log(`${v[0] > 22 || (v[0] === 22 && v[1] >= 19) ? 'OK ' : 'NO '} Node ${process.versions.node} (needs 22.19 or newer)`); const f = run(FF, ['-version'], { soft: true }); console.log(f.status === 0 ? 'OK  FFmpeg' : 'NO  FFmpeg: run "npm install" again'); hf(['doctor'], { show: true, soft: true }); const g = gpuEncoder(); console.log(`\nGraphics card for saving video: ${g ? 'yes, ' + g : 'none found, the processor will do it'}\nGraphics card for drawing frames: checked at the start of every video. "final" tells you which was used.`); },
   async 'new-brand'([b]) { need(b, 'Give a brand name.'); const d = path.join(WORK, 'brands', slug(b)); if (fs.existsSync(path.join(d, 'brand.json'))) die('That brand already exists.'); for (const x of ['assets', 'source']) fs.mkdirSync(path.join(d, x), { recursive: true });
     fs.writeFileSync(path.join(d, 'brand.json'), JSON.stringify({ name: b, url: 'TODO', source: 'TODO: where these values came from', product: 'software', tone: 'TODO', bannedWords: [], logo: 'assets/logo.png', colors: { dark: '#111111', light: '#F6F6F4', brand: '#2B4BFF', bright: '#7C93FF', accent: '#FFB000' }, fonts: { display: 'Outfit', body: 'Inter', ui: 'Inter' }, weights: { display: 700, body: 500, ui: 500 }, tracking: -0.02, shape: 'circle', radius: 24 }, null, 2)); console.log(`Made ${rel(d)}. Fill in brand.json and add the logo. Steps: agent/BRANDS.md`); },
   async intake([b]) { need(b, 'Which brand?'); const src = path.join(brandDir(slug(b)), 'source'); fs.mkdirSync(src, { recursive: true });
@@ -43,20 +56,24 @@ Options: --format 9x16,4x5,1x1,16x9   --fps 60   --workers 2`); },
       const pal = []; for (const e of [...m.values()].sort((a, b) => b[0] - a[0])) { const c = e.slice(1).map(x => Math.round(x / e[0])); if (pal.every(q => Math.hypot(...q.c.map((x, i) => x - c[i])) > 42)) pal.push({ c, share: +(e[0] / (r.length / 3) * 100).toFixed(1) }); if (pal.length === 8) break; }
       const info = JSON.parse(run(FP, ['-v', 'error', '-show_entries', 'format=duration:stream=width,height,avg_frame_rate', '-of', 'json', v]).stdout); fs.writeFileSync(path.join(out, 'report.json'), JSON.stringify({ file: path.basename(v), info, colours: pal.map(p => ({ hex: '#' + p.c.map(x => x.toString(16).padStart(2, '0')).join('').toUpperCase(), sharePercent: p.share })) }, null, 2)); console.log(`Saved stills and colours to ${rel(out)}`); }
     if (!flags.site && !flags.video) die('Add --site <url> or --video <file>.'); },
-  async new([ad]) { need(ad?.includes('/'), 'Use <brand>/<ad>.'); const [b, n] = ad.split('/').map(slug), d = path.join(WORK, 'projects', b, n); need(fs.existsSync(path.join(brandDir(b), 'brand.json')), `No brand kit for "${b}". Run: node kineforge.mjs new-brand ${b}`); if (fs.existsSync(path.join(adDir(`${b}/${n}`), 'storyboard.json'))) die('That ad already exists.'); fs.mkdirSync(d, { recursive: true });
-    const from = flags.from ? path.join(adDir(String(flags.from)), 'storyboard.json') : path.join(ROOT, 'engine/starter.json'), sb = read(from); sb.brand = b; if (flags.from) sb.claims = []; fs.writeFileSync(path.join(d, 'storyboard.json'), JSON.stringify(sb, null, 2)); fs.writeFileSync(path.join(d, 'research.md'), `# Research: ${n}\n\nProduct, audience, proof and competitors. Put a link next to every fact.\n`); console.log(`Made ${rel(d)}`); },
-  async choose([ad]) { need(ad?.includes('/'), 'Use <brand>/<ad>.'); const dir = adDir(ad); if (!fs.existsSync(path.join(dir, 'storyboard.json'))) await commands.new([ad]); const b = readBrief(dir) || blank(), given = Object.keys(flags).filter(k => k in b);
+  async new([ad]) { need(ad?.includes('/'), 'Use <brand>/<video>.'); const [b, n] = ad.split('/').map(slug), d = path.join(WORK, 'projects', b, n); need(fs.existsSync(path.join(brandDir(b), 'brand.json')), `No brand kit for "${b}". Run: node kineforge.mjs new-brand ${b}`); if (fs.existsSync(path.join(adDir(`${b}/${n}`), 'storyboard.json'))) die('That video already exists.'); if (flags.type && !TYPES[flags.type]) die(`Unknown type. Use: ${Object.keys(TYPES).join(', ')}`); fs.mkdirSync(d, { recursive: true });
+    const sb = flags.from ? read(path.join(adDir(String(flags.from)), 'storyboard.json')) : scaffold(flags.type || 'other', { brand: read(path.join(brandDir(b), 'brand.json')) }); sb.brand = b; if (flags.from) sb.claims = []; fs.writeFileSync(path.join(d, 'storyboard.json'), JSON.stringify(sb, null, 2)); fs.writeFileSync(path.join(d, 'research.md'), `# Research: ${n}\n\nWhat it is about, who it is for, and proof. Put a link next to every fact.\n`); console.log(`Made ${rel(d)}`); },
+  async choose([ad]) { need(ad?.includes('/'), 'Use <brand>/<video>.'); const dir = adDir(ad), file = path.join(dir, 'storyboard.json'); if (!fs.existsSync(file)) await commands.new([ad]); const b = { ...blank(), ...readBrief(dir) }, given = Object.keys(flags).filter(isSetting), odd = Object.keys(flags).filter(k => !isSetting(k)), brand = read(path.join(brandDir(read(file).brand), 'brand.json')); if (odd.length) die(`Unknown setting: ${odd.join(', ')}. Settings: ${Object.keys(blank()).join(', ')}`);
     if (given.length) for (const k of given) b[k] = OPTIONS[k] ? parse(k, flags[k]) : String(flags[k]);
-    else { const { createInterface } = await import('node:readline/promises'), rl = createInterface({ input: process.stdin, output: process.stdout }); console.log('\nPress Enter on any question for auto: the pipeline decides and tells you why.\n');
-      const it = rl[Symbol.asyncIterator](), say = async q => { process.stdout.write(q); const r = await it.next(); return r.done ? '' : r.value.trim(); }; b.idea = await say('Your idea, in a sentence: ') || b.idea; b.audience = await say('Who is it for? [auto] ') || 'auto'; b.message = await say('The one thing viewers should remember? [auto] ') || 'auto';
-      for (const [k, o] of Object.entries(OPTIONS)) { if (k === 'glass' && b.look === '2d') { b[k] = 'auto'; continue; } const opts = o.values ? Object.entries(o.values).map(([v, d], i) => `   ${i + 1}. ${v}: ${d}`).join('\n') + '\n' : ''; for (;;) { try { b[k] = parse(k, await say(`\n${o.ask}${o.hint ? ` (${o.hint})` : o.list ? ` ${o.list.join(', ')}` : ''}\n${opts}   [auto] `)); break; } catch (e) { console.log('   ' + e.message); } } } rl.close(); }
-    fs.writeFileSync(briefPath(dir), JSON.stringify(b, null, 2)); console.log(`\nSaved ${rel(briefPath(dir))}`); await commands.plan([ad]); },
-  async plan([ad]) { need(ad, 'Which ad?'); const dir = adDir(ad), sb = read(path.join(dir, 'storyboard.json')), brand = read(path.join(brandDir(sb.brand), 'brand.json')), fresh = JSON.stringify(sb).includes('TODO'); console.log(`\nSettings for ${ad}\n${table(resolve(readBrief(dir), brand, fresh ? null : sb))}\n\nChange one with: node kineforge.mjs choose ${ad} --look 3d   (or --look auto)`); },
+    else { const { createInterface } = await import('node:readline/promises'), rl = createInterface({ input: process.stdin, output: process.stdout }), it = rl[Symbol.asyncIterator](), say = async q => { process.stdout.write(q); const r = await it.next(); return r.done ? '' : r.value.trim(); };
+      const ask = async k => { const o = OPTIONS[k], a = resolve({ ...b, [k]: 'auto' }, brand, null)[k], opts = o.values ? Object.entries(o.values).map(([v, d], i) => `   ${i + 1}. ${v}: ${d}`).join('\n') + '\n' : ''; for (;;) { try { b[k] = parse(k, await say(`\n${o.ask}${o.hint ? ` (${o.hint})` : ''}\n${opts}   [auto: ${a.value}] `)); return; } catch (e) { console.log('   ' + e.message); } } };
+      console.log('\nPress Enter on any question for auto: Kineforge decides and tells you why.\n'); b.idea = await say('What is the video about, in a sentence? ') || b.idea;
+      for (const k of Object.keys(OPTIONS)) if (OPTIONS[k].group === 'ask' && !(k === 'type' && resolve({ ...b, type: 'auto' }, brand, null).type.value !== 'other')) await ask(k);
+      if (/^y/i.test(await say('\nWant to change anything else, such as background, music or message? [no] '))) { b.audience = await say('\nWho is it for? [auto] ') || 'auto'; b.message = await say('The one thing viewers should remember? [auto] ') || 'auto'; b.action = await say('What should they do next? (or "nothing") [auto] ') || 'auto'; for (const k of Object.keys(OPTIONS)) if (OPTIONS[k].group === 'more' && !(k === 'glass' && b.look === '2d')) await ask(k); } rl.close(); }
+    fs.writeFileSync(briefPath(dir), JSON.stringify(b, null, 2)); const old = read(file); if (old.scenes.every(s => JSON.stringify(s).includes('TODO'))) { const r = resolve(b, brand, null), sb = scaffold(r.type.value, { brand, look: r.look.value, length: r.length.value, bpm: { calm: 100, normal: 120, fast: 132 }[r.pace.value], theme: r.theme.value, music: r.music.value }); sb.brand = old.brand; fs.writeFileSync(file, JSON.stringify(sb, null, 2)); }
+    console.log(`\nSaved ${rel(briefPath(dir))}`); await commands.plan([ad]); },
+  async plan([ad]) { need(ad, 'Which video?'); const dir = adDir(ad), sb = read(path.join(dir, 'storyboard.json')), brand = read(path.join(brandDir(sb.brand), 'brand.json')), fresh = JSON.stringify(sb).includes('TODO'), r = resolve(readBrief(dir), brand, fresh ? null : sb), t = TYPES[r.type.value]; console.log(`\nSettings for ${ad}\n${table(r)}\n\nChosen by what the video needs\n  scenes        ${sb.scenes.map(s => s.type).join(' > ')}\n  ending        ${t ? t.end : 'whatever fits'}${sb.openings?.length ? `\n  openings      main, ${sb.openings.map(o => o.name).join(', ')}` : ''}\n\nChange one with: node kineforge.mjs choose ${ad} --look 3d   (or --look auto)`); },
   async write([ad, ...w]) { const { writeAd } = await import('./engine/llm.mjs'); if (!fs.existsSync(path.join(adDir(ad || ''), 'storyboard.json'))) await commands.new([ad]); await writeAd(ad, need(w.join(' ') || readBrief(adDir(ad))?.idea, 'Describe the idea in quotes, or set it with "choose".')); await commands.check([ad]); },
   async revise([ad, ...w]) { const { reviseAd } = await import('./engine/llm.mjs'); const p = load(ad); fs.copyFileSync(path.join(p.dir, 'storyboard.json'), path.join(p.dir, 'storyboard.before.json')); await reviseAd(ad, need(w.join(' '), 'Describe the change in quotes.')); await commands.check([ad]); },
-  async check([ad]) { const r = review(load(need(ad, 'Which ad?'))); r.print(); return r; },
-  async stills([ad]) { const p = load(need(ad, 'Which ad?')); review(p).print(); for (const f of fmts(p)) { const d = await build(p, f), out = path.join(p.dir, 'stills', f); fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out, { recursive: true }); hf(['snapshot', d, '--at', p.sb.scenes.map(s => +(s.t0 + s.d * .8).toFixed(2)).join(','), '--no-end', '-o', out]); console.log(`Stills: ${rel(out)}`); } },
-  async draft([ad]) { await film(ad, 'draft'); }, async final([ad]) { await film(ad, 'delivery'); },
+  async check([ad]) { let r; for (const o of openingsOf(need(ad, 'Which video?'), true)) { if (o) console.log(`Opening "${o}":`); r = review(load(ad, o)); r.print(); } return r; },
+  async stills([ad]) { need(ad, 'Which video?'); useDevice(load(ad)); for (const o of openingsOf(ad)) { const p = load(ad, o); if (o) console.log(`Opening "${o}"`); review(p).print(); for (const f of fmts(p)) { const d = await build(p, f), out = path.join(p.dir, 'stills', f + (o ? '_' + o : '')); fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out, { recursive: true }); const S = o && flags.openings ? p.sb.scenes.slice(0, 1) : p.sb.scenes; hf(['snapshot', d, '--at', S.map(s => +(s.t0 + s.d * .8).toFixed(2)).join(','), '--no-end', '-o', out]); console.log(`Stills: ${rel(out)}`); } } },
+  async draft([ad]) { await film(ad, 'draft'); },
+  async final([ad]) { await film(ad, 'delivery'); },
   async versions([ad]) { const p = load(ad), d = path.join(p.dir, 'versions'); console.log(fs.existsSync(d) ? fs.readdirSync(d).join('\n') : 'No versions yet.'); },
   async restore([ad, n]) { const p = load(ad), f = path.join(p.dir, 'versions', `v${n}.json`); need(fs.existsSync(f), 'No such version.'); fs.copyFileSync(f, path.join(p.dir, 'storyboard.json')); console.log(`Storyboard is back to version ${n}. Run "final" to film it.`); },
   async mp4([op, ...a]) { const V = ['-c:v', 'libx264', '-crf', '17', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-movflags', '+faststart'], A = ['-c:a', 'aac', '-b:a', '256k'], hasA = f => run(FP, ['-v', 'error', '-select_streams', 'a', '-show_entries', 'stream=index', '-of', 'csv=p=0', f]).stdout.trim(), go = (...x) => { const out = x.at(-1); if (x.includes(out) && a.slice(0, -1).some(i => path.resolve(i) === path.resolve(out))) die('Choose a new output name, so the original stays safe.'); run(FF, ['-v', 'error', '-y', ...x]); console.log('Saved', out); };
@@ -68,7 +85,17 @@ Options: --format 9x16,4x5,1x1,16x9   --fps 60   --workers 2`); },
     else die(`mp4 trim in.mp4 out.mp4 --from 2 --to 9\nmp4 music in.mp4 track.mp3 out.mp4\nmp4 join a.mp4 b.mp4 out.mp4\nmp4 resize in.mp4 out.mp4 --format 9x16\nmp4 speed in.mp4 out.mp4 --by 1.15`); },
   async clean([ad]) { const kids = d => fs.existsSync(d) ? fs.readdirSync(d, { withFileTypes: true }).filter(x => x.isDirectory()).map(x => path.join(d, x.name)) : [], all = ad ? [adDir(ad)] : [WORK, DEMO].flatMap(r => kids(path.join(r, 'projects')).flatMap(kids)); for (const x of all) for (const t of ['.build', 'drafts', 'storyboard.before.json']) fs.rmSync(path.join(x, t), { recursive: true, force: true }); console.log('Temporary files deleted. Finished videos, stills and storyboards are kept.'); },
 };
-async function film(ad, q) { const p = load(need(ad, 'Which ad?')), r = review(p); r.print(); if (q !== 'draft' && r.blocks.length) die('Not rendered: fix the items marked STOP first.'); if (flags.fps) p.sb.fps = +flags.fps; const n = q === 'draft' ? 0 : nextVersion(p), dir = path.join(p.dir, n ? 'output' : 'drafts'); fs.mkdirSync(dir, { recursive: true }); let done = 0;
-  for (const f of fmts(p)) { const d = await build(p, f), out = path.join(dir, `${path.basename(p.dir)}_${f}_${n ? 'v' + n : 'draft'}.mp4`); console.log(`Rendering ${f}, ${p.total} seconds...`); hf(['render', d, '-o', out, '-q', q, ...(flags.workers ? ['-w', String(flags.workers)] : [])], { show: true }); r.video(out, p.total); done++; console.log(`Saved ${rel(out)}`); }
-  if (n && done) { fs.copyFileSync(path.join(p.dir, 'storyboard.json'), path.join(p.dir, 'versions', `v${n}.json`)); await commands.clean([ad]); } }
+// which first scenes to make: the main one, one named opening, or all of them. null = main
+function openingsOf(ad, all) { const list = (load(ad).sb.openings || []).map(o => o.name); if (flags.opening) { const n = String(flags.opening); if (n === 'main') return [null]; if (!list.includes(n)) die(`No opening called "${n}". The storyboard has: ${list.join(', ') || 'none'}`); return [n]; } if (flags.openings && !list.length) die('The storyboard has no "openings". See agent/STORYBOARD.md.'); return flags.openings || all ? [null, ...list] : [null]; }
+// the first hardware encoder that really works here, or null
+function gpuEncoder() { const have = run(FF, ['-hide_banner', '-encoders'], { soft: true }).stdout || ''; return ['h264_nvenc', 'h264_videotoolbox', 'h264_qsv', 'h264_amf'].find(e => have.includes(e) && run(FF, ['-v', 'error', '-f', 'lavfi', '-i', 'color=black:s=640x360:d=0.2:r=30', '-pix_fmt', 'yuv420p', '-c:v', e, '-f', 'null', '-'], { soft: true, timeout: 15000 }).status === 0) || null; }
+function useDevice(p) { const v = String(flags.device || p.sb.device || 'auto').toLowerCase(); if (!['auto', 'gpu', 'cpu'].includes(v)) die('Use --device auto, gpu or cpu.'); // 3D asks for hardware drawing even when unsure: without a graphics card that path still draws 3D 2 to 3 times faster than the renderer's own fallback. 2D is the other way round, so there the renderer checks first.
+  process.env.PRODUCER_BROWSER_GPU_MODE = { auto: p.sb.look === '3d' ? 'hardware' : 'auto', gpu: 'hardware', cpu: 'software' }[v]; return v; }
+async function film(ad, q) { need(ad, 'Which video?'); const base = load(ad), device = useDevice(base), list = openingsOf(ad), n = q === 'draft' ? 0 : nextVersion(base), dir = path.join(base.dir, n ? 'output' : 'drafts'); let done = 0;
+  const jobs = list.map(o => { const p = load(ad, o), r = review(p); if (o) console.log(`Opening "${o}":`); r.print(); if (q !== 'draft' && r.blocks.length) die('Not made: fix the items marked STOP first.'); if (flags.fps) p.sb.fps = +flags.fps; return { o, p, r }; }); fs.mkdirSync(dir, { recursive: true });
+  const enc = device === 'cpu' ? null : gpuEncoder(); if (device === 'gpu' && !enc) console.log('No graphics card was found that can save video, so the processor will do that part.');
+  for (const { o, p, r } of jobs) for (const f of fmts(p)) { const d = await build(p, f, { draft: q === 'draft' }), out = path.join(dir, `${path.basename(p.dir)}_${f}${o ? '_' + o : ''}_${n ? 'v' + n : 'draft'}.mp4`), t0 = Date.now(), args = ['render', d, '-o', out, '-q', q, ...(flags.workers ? ['-w', String(flags.workers)] : p.sb.look === '3d' && !enc && os.cpus().length <= 4 ? ['-w', '1'] : [])]; console.log(`Making ${f}${o ? `, opening "${o}"` : ''}, ${p.total} seconds...`);
+    let hw = enc, res = await film1([...args, ...(hw ? ['--gpu'] : [])]); if (res.code && device !== 'cpu') { console.log('\nThat failed with the graphics card. Trying again with the processor only.'); process.env.PRODUCER_BROWSER_GPU_MODE = 'software'; hw = null; res = await film1(args); } if (res.code) die('The renderer stopped. Its message is above.');
+    const drew = /found no hardware GPU/i.test(res.text) ? 'software' : /·\s*(hardware|software) gpu/i.exec(res.text)?.[1]; console.log(`\nFrames drawn by the ${drew === 'hardware' ? 'graphics card' : drew === 'software' ? 'processor' : 'device the renderer chose'}, video saved by the ${hw ? `graphics card (${hw})` : 'processor'}. Took ${((Date.now() - t0) / 60000).toFixed(1)} minutes.`); r.video(out, p.total); done++; console.log(`Saved ${rel(out)}`); }
+  if (n && done) { fs.copyFileSync(path.join(base.dir, 'storyboard.json'), path.join(base.dir, 'versions', `v${n}.json`)); await commands.clean([ad]); } }
 try { await (commands[cmd] || (() => die(`Unknown command "${cmd}". Run: node kineforge.mjs help`)))(args); } catch (e) { die(e.message); }

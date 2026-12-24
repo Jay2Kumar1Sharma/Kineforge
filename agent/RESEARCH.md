@@ -1,14 +1,14 @@
 # Research library
 
-General findings behind this pipeline, saved so nobody has to research them twice. Checked 24 Dec 2026; prices in USD. Re-check anything older than three months before relying on it. Ad style research is in `PLAYBOOK.md`. Research about one company goes in that ad's `research.md`.
+General findings behind this pipeline, saved so nobody has to research them twice. Checked 24 Dec 2026; prices in USD. Re-check anything older than three months before relying on it. Ad style research is in `PLAYBOOK.md`. Research about one company goes in that video's `research.md`.
 
 ## Before every render
 1. Read the brand's site, its `NOTES.md` and any files supplied.
-2. Search for what is new about the product, its audience and competing ads.
-3. Save it all in `workspace/projects/<brand>/<ad>/research.md`: facts with links, what was left out and why, and open questions.
+2. Search for what is new about the product, its audience and similar videos.
+3. Save it all in `workspace/projects/<brand>/<video>/research.md`: facts with links, what was left out and why, and open questions.
 4. Add general findings to this file or `PLAYBOOK.md`, with date and source.
 
-`final` refuses to render an ad whose `research.md` is missing or has no source.
+`final` refuses to render a video whose `research.md` is missing or has no source.
 
 ## Tools chosen
 | Job | Choice | Why | Cost | Source |
@@ -37,5 +37,33 @@ Seven professional motion-graphics ads were measured: 12 to 45 s, 60 fps, about 
 ## Vertical safe zone (1080 x 1920)
 Keep text between 288 and 1248 px down, and 120 and 888 px across. The app's own buttons and captions cover the rest. The layouts already do this.
 
+## Speed tests, 25 Dec 2026
+Two-core cloud machine, 7.8 GB of memory, no graphics card, HyperFrames 0.10.68. One run each unless noted, so treat small differences as noise.
+
+| Tried | 1 s of heavy 3D | 5 s of 2D | Verdict |
+|---|---|---|---|
+| As it was, 2 workers | 82 s | 12 s | |
+| As it was, 1 worker | 70-75 s | - | |
+| Another browser build (chrome-headless-shell) with frame-by-frame capture | 71-73 s | 10-11 s | No real gain. Not worth a second browser |
+| HyperFrames' low-memory mode off | 75 s | 15 s | No gain |
+| **Hardware drawing requested, even with no graphics card, 1 worker** | **31 s** | 26 s | **Used for 3D. Not for 2D, where it is slower** |
+
+Why it works: with no graphics card, HyperFrames starts the browser with `--disable-gpu --disable-gpu-compositing`, which makes moving each 3D picture out of the canvas about 3 times slower. The result matches the old picture (SSIM 0.997). A full 15 s 3D video went from about 6 minutes to 3.3.
+
+Drafts also skip edge smoothing and draw 3D at three quarters size. That part alone cut drawing and capture by roughly a third to a half in a separate test.
+
+Still unknown: the gain with a real graphics card, and everything on Windows.
+
+## Other tools considered, 25 Dec 2026
+| Tool | For | Verdict |
+|---|---|---|
+| Kokoro-82M (Apache 2.0) | Voiceover | Works and is quick (2.6-4.2 s of speech in 5-8 s with no graphics card, English and Hindi), but a listener found it too artificial. Not used. Needs Python: `pip install kokoro-onnx soundfile`, then `hyperframes tts`. Sources: https://vdf.ai/blog/best-local-tts-models/ |
+| Qwen3-TTS (Apache 2.0) | Voice cloning | Later, if wanted. Heavier, 10 languages. https://www.assemblyai.com/blog/free-open-source-text-to-speech |
+| ACE-Step 1.5 (MIT) | Fuller music | Optional. Under 4 GB of graphics memory in its smallest setup, says the project. Not tested here. https://www.it-jim.com/blog/best-open-source-ai-music-generator/ |
+| Stable Audio 3 Small | Music without a graphics card | Backup. Free licence only under $1M yearly revenue. https://freakyjolly.com/best-local-ai-background-music-generator/ |
+| Remotion | Video engine | Faster on repeat renders in one public test (3.2 s against 8.5 s for 10 s of video), but companies of 4 or more must pay. Every scene would need rewriting. Stay on HyperFrames. https://orshot.com/blog/remotion-alternatives |
+| Revideo, Motion Canvas (MIT) | Video engine | No normal page layout, so all scenes would be rewritten. No |
+| WebCodecs with Mediabunny | Encoding inside the browser | Encoding is only 1-3 s of a render here, so little to gain. Interesting for a future in-browser preview |
+
 ## Render time without a graphics card
-15 s in 2D: about 30 seconds. 15 s in 3D: about 6 minutes. 35 s in 3D with some glass: about 17 minutes. All at 30 fps on a two-core machine.
+15 s in 2D: about 30-45 seconds. 15 s in 3D: about 3.3 minutes. A 35 s 3D video took 14-17 minutes before the speed-up and has not been re-timed. All at 30 fps on a two-core machine.

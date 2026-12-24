@@ -1,20 +1,22 @@
 # Storyboard format
 
-`workspace/projects/<brand>/<ad>/storyboard.json`. See `examples/projects/nimbrel/all-scenes/storyboard.json` for an example of every scene type (Nimbrel is a made-up demo brand).
+`workspace/projects/<brand>/<video>/storyboard.json`. See `examples/projects/nimbrel/all-scenes/storyboard.json` for an example of every scene type (Nimbrel is a made-up demo brand).
 
 ## Top level
 | Field | Meaning |
 |---|---|
-| `title`, `goal` | For people, not shown |
-| `brand` | Folder name in `brands/` |
+| `title` | For people, not shown |
+| `type` | What the video is for. See `OPTIONS.md` |
+| `brand` | Folder name in `workspace/brands/` |
 | `look` | `"2d"` or `"3d"`. Same scenes either way |
 | `theme` | Optional. `"dark"`, `"light"`, `"brand"` or `"bright"` keeps one constant background and accent set for the whole film, and overrides every scene's `tone` |
-| `formats` | Any of `9x16`, `4x5`, `1x1`, `16x9`. Layout adapts |
+| `formats` | `["9x16"]`. Reels only for now |
 | `fps` | 30, or 60 for smoother motion and twice the render time |
 | `bpm` | 90-140. One beat = 60 / bpm seconds |
-| `music` | `{"style":"sleek"}`, `punchy` or `bold`. Own track: `{"file":"song.mp3","offset":0,"volume":0.8}` from `workspace/music/`; set `bpm` to match it |
+| `music` | `{"style":"sleek"}`, `punchy`, `bold` or `off`. Optional `"level"`: `low`, `normal`, `high`. Own track: `{"file":"song.mp3","offset":0,"volume":0.8}` from `workspace/music/`; set `bpm` to match it |
 | `claims` | `[{"text","source"}]` for every fact or number shown |
-| `placement` | Optional. `"any"` silences the length advice |
+| `openings` | Optional. Other first scenes to try. See below |
+| `effects` | Optional. `off`, `low`, `normal`, `high` |
 | `scenes` | In order |
 
 ## Every scene
@@ -40,14 +42,29 @@
 | `big3d` | 6 | `text` (1-4 characters), `sub` | A number or word as a solid 3D object |
 | `counter` | 5 | `to`, `unit`, `lead`, optional `from`, `prefix`, `suffix` | One number. Long numbers shrink to fit |
 | `approve` | 5-6 | `card`: `title`, `tag`, `rows` [[label, value]], `button`, `before`, `after`; optional `note` for a condition | A decision or control. The click lands on beat 3 |
+| `details` | 7-9 | `rows` [[label, value]], 2-4 short ones, optional `day` and `month` (a calendar tile), `note` | Event date, time, place and price. Job facts. Opening hours. Hold the date long enough to read |
+| `quote` | 9-10 | `quote` (under 150 characters), `who`, `role`, optional `image` (a photo the person supplied) | A real customer's words. It must also be in `claims` with a source. Never invent one |
 | `doc` | 10 | `heading`, `rows` [[mark, text]] where mark is `" "` kept, `"-"` removed or `"+"` added, `note`, `tag`, optional `sub` | A document being rewritten line by line |
 | `compare` | 6-8 | `left`, `right`: `label`, `value`, `items` | Before and after |
-| `shot` | 6 | `image` (file in the ad or brand folder), `focus` [x, y, width] as 0-1 fractions, `callout` | A real screenshot with a zoom |
+| `shot` | 6 | `image` (file in the video or brand folder), `focus` [x, y, width] as 0-1 fractions, `callout` | A real screenshot with a zoom |
 | `logo` | 5-6 | `tagline`, `cta`, optional `url`, `fine` (small print) | Ending. Put price, trial and other conditions in `fine` and hold it long enough to read |
 
 In 3D, `steps` become flying tiles, `counter` a gold dial, `approve` a switch, `chart` solid bars, `layers` floating slabs, `logo` a ringed mark (with liquid drops when `finish` is `glass`). `app`, `chat` and the other types get ribbons and a ring.
 
 Example of every type: `examples/projects/nimbrel/all-scenes`.
+
+## Several openings from one storyboard
+The first seconds decide who stays, so it is worth testing 3 to 5. Keep the main one as the first scene and list the others:
+
+    "openings": [
+      { "name": "question", "scene": { "type": "headline", "beats": 5, "lines": ["Where did", "*your pay go?*"] } },
+      { "name": "number", "scene": { "type": "big3d", "beats": 6, "text": "0", "lines": ["spreadsheets."] } }
+    ]
+
+`stills <video> --openings` shows them, `final <video> --openings` makes one video for each, and `--opening question` makes just that one. Change only the opening, so the result tells you which one worked. Each opening is a full render, so allow the time.
+
+## Small print
+Put conditions in the last scene's `fine`. That scene then ends above 1152 px, because apps cover the bottom 40% of a video that carries conditions.
 
 ## Output rule for models
 Return valid JSON only. No comments, no trailing commas. Use only the fields above.

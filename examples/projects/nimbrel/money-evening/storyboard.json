@@ -1,0 +1,106 @@
+{
+  "title": "A free evening about money",
+  "type": "event",
+  "brand": "nimbrel",
+  "look": "2d",
+  "theme": "dark",
+  "formats": [
+    "9x16"
+  ],
+  "fps": 30,
+  "bpm": 120,
+  "music": {
+    "style": "punchy"
+  },
+  "claims": [
+    {
+      "text": "All details are invented for this demo",
+      "source": "Made-up demo brand"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "open",
+      "type": "headline",
+      "beats": 5,
+      "lines": [
+        "One evening.",
+        "*A calmer year.*"
+      ],
+      "sub": "A free money workshop"
+    },
+    {
+      "id": "details",
+      "type": "details",
+      "beats": 9,
+      "lines": [
+        "Come and",
+        "*sort it together.*"
+      ],
+      "day": "14",
+      "month": "March",
+      "rows": [
+        [
+          "When",
+          "Saturday, 6 pm"
+        ],
+        [
+          "Where",
+          "Old Mill Library"
+        ],
+        [
+          "Cost",
+          "Free"
+        ]
+      ]
+    },
+    {
+      "id": "plan",
+      "type": "steps",
+      "beats": 8,
+      "lines": [
+        "What you",
+        "*take home.*"
+      ],
+      "items": [
+        "A one-page budget",
+        "Your bills in order",
+        "One savings goal"
+      ]
+    },
+    {
+      "id": "end",
+      "type": "logo",
+      "beats": 8,
+      "tagline": "Seats are limited.",
+      "cta": "Save my seat",
+      "fine": "Free entry. Booking needed, 40 seats. Over 18s only. Made-up event for a demo."
+    }
+  ],
+  "openings": [
+    {
+      "name": "question",
+      "scene": {
+        "type": "headline",
+        "beats": 5,
+        "lines": [
+          "Where did",
+          "*your pay go?*"
+        ],
+        "sub": "Find out together on 14 March"
+      }
+    },
+    {
+      "name": "number",
+      "scene": {
+        "type": "big3d",
+        "beats": 6,
+        "text": "0",
+        "lines": [
+          "spreadsheets.",
+          "*One free evening.*"
+        ]
+      }
+    }
+  ]
+}

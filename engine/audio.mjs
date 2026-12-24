@@ -8,7 +8,7 @@ export const STYLES = {
   sleek: { root: 36, prog: [0, -4, 3, -2], bass: [1, 0, 0, 1, 0, 0, 1, 0], kick: 'four', drive: 1.1, cut: 380, pad: .11, pluck: .17, stab: .07, hat: .07 },
   bold: { root: 31, prog: [0, 0, 3, -2], bass: [1, 1, 1, 1, 1, 1, 1, 1], kick: 'four', drive: 2.4, cut: 760, pad: .04, pluck: .06, stab: .28, hat: .12 },
 };
-export function makeAudio({ scenes, bpm, total, style = 'sleek', cues, file, sfxOnly = false }) {
+export function makeAudio({ scenes, bpm, total, style = 'sleek', cues, file, sfxOnly = false, musicLevel = 1, effectsLevel = 1 }) {
   const N = Math.ceil(total * SR), L = new Float32Array(N), R = new Float32Array(N), FL = new Float32Array(N), FR = new Float32Array(N), B = 60 / bpm, st = STYLES[style] || STYLES.sleek; seed = 7;
   const put = (t, len, fn, g = 1, pan = 0, l = L, r = R) => { const a = Math.round(t * SR), n = Math.round(len * SR), gl = g * Math.min(1, 1 - pan), gr = g * Math.min(1, 1 + pan); for (let i = Math.max(0, -a); i < n && a + i < N; i++) { const v = fn(i / SR, i / n); l[a + i] += v * gl; r[a + i] += v * gr; } };
   const kick = (t, g = .9) => { let p = 0; put(t, .32, x => { p += (46 + 130 * Math.exp(-x * 38)) / SR; return Math.sin(TAU * p) * Math.exp(-x * 9) + noise() * .25 * Math.exp(-x * 400); }, g); };
@@ -35,7 +35,7 @@ export function makeAudio({ scenes, bpm, total, style = 'sleek', cues, file, sfx
   const SFX = { whoosh: c => swish(c.at - .28, .56, false, .5), riser: c => swish(c.at, c.len, true, .3), type: c => { for (let t = 0; t < c.len; t += .062) fx(c.at + t + noise() * .008, .018, x => noise() * Math.exp(-x * 420), .16 + .05 * noise()); }, tick: c => { ping(c.at, 700 * 2 ** ([0, 3, 5, 7, 10, 12][(c.p || 0) % 6] / 12), .13, 14); fx(c.at, .05, x => noise() * Math.exp(-x * 160), .16); }, pop: c => fx(c.at, .12, x => Math.sin(TAU * (420 + 900 * x * 6) * x) * Math.exp(-x * 32), .3), click: c => { fx(c.at, .03, x => noise() * Math.exp(-x * 260), .5); fx(c.at + .06, .02, x => noise() * Math.exp(-x * 300), .3); }, chime: c => { ping(c.at, 1046, .13, 5); ping(c.at + .09, 1568, .12, 4.5); }, hit: c => boom(c.at, .5), impact: c => { boom(c.at, .85); swish(c.at, .9, false, .16); } };
   for (const c of cues) SFX[c.s]?.(c);
   const O = Buffer.alloc(44 + N * 4); O.write('RIFF', 0); O.writeUInt32LE(36 + N * 4, 4); O.write('WAVEfmt ', 8); O.writeUInt32LE(16, 16); O.writeUInt16LE(1, 20); O.writeUInt16LE(2, 22); O.writeUInt32LE(SR, 24); O.writeUInt32LE(SR * 4, 28); O.writeUInt16LE(4, 32); O.writeUInt16LE(16, 34); O.write('data', 36); O.writeUInt32LE(N * 4, 40);
-  for (let i = 0; i < N; i++) { const f = Math.min(1, (N - i) / (SR * .25)); O.writeInt16LE(Math.round(Math.tanh((L[i] * .62 + FL[i]) * .8) * f * 32000), 44 + i * 4); O.writeInt16LE(Math.round(Math.tanh((R[i] * .62 + FR[i]) * .8) * f * 32000), 46 + i * 4); }
+  for (let i = 0; i < N; i++) { const f = Math.min(1, (N - i) / (SR * .25)); O.writeInt16LE(Math.round(Math.tanh((L[i] * .62 * musicLevel + FL[i] * effectsLevel) * .8) * f * 32000), 44 + i * 4); O.writeInt16LE(Math.round(Math.tanh((R[i] * .62 * musicLevel + FR[i] * effectsLevel) * .8) * f * 32000), 46 + i * 4); }
   return O;
 }
 export const writeAudio = (path, o) => fs.writeFileSync(path, makeAudio(o));
