@@ -63,5 +63,3 @@ Check every claim, and make sure you may use the logo, fonts and screenshots in 
 
 ## Licence
 Kineforge's own code is [MIT](LICENSE). It installs other tools that keep their own licences, including GSAP, which is free but not open source. See [THIRD_PARTY.md](THIRD_PARTY.md).
-
-Kineforge is an independent project. It is not made or endorsed by Anthropic.
