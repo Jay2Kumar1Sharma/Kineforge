@@ -17,6 +17,11 @@
 | `claims` | `[{"text","source"}]` for every fact or number shown |
 | `openings` | Optional. Other first scenes to try. See below |
 | `effects` | Optional. `off`, `low`, `normal`, `high` |
+| `language` | Optional. `english`, `hindi`, `hinglish` or another. Write every on-screen word in it |
+| `cover` | Optional. Which moment becomes the cover picture: a scene `id`, or a time in seconds. Auto: the first scene with a headline |
+| `post` | Optional. `{"caption","hashtags":[3 to 5],"alt"}` for posting. Left out, it is written from the words in the video |
+| `voice` | Optional. The person's own recording with captions. See `VOICE.md` |
+| `loop` | Optional. `true` makes the end flow into the first frame, so replays look seamless. It covers the last half second, so hold the ending a little longer. Works best when all beats add up to a multiple of 4 |
 | `scenes` | In order |
 
 ## Every scene
@@ -25,6 +30,8 @@
 - `lines`: headline, one string per line, up to about 18 characters. `*Stars*` highlight a phrase: `"*without the wait.*"`. A highlight must start and end on the same line.
 - `enter` (2D only, optional): `wipe`, `iris`, `push` or `grow`.
 - `finish: "glass"` (3D only, optional): liquid glass for that scene. Panels and objects bend what is behind them. Use it in some scenes, not all, or it loses its effect. Best with `orbit`, `approve`, `layers` and `logo`
+- `fx` (optional): one effect, such as `"confetti"`, `"highlight"`, `"glitch"`, `"bokeh"` or `"grain"`, or `{"name":"confetti","at":"3b"}`, or a list. Names and advice: `MOTION_FX.md`, under "In a storyboard". Most scenes need none. Loud ones (confetti, glitch, shockwave) once or twice in a video.
+- `accent: true` (optional): the words pulse gently on the beat. Use it on one scene, not all.
 - `energy: "low"` (optional): music drops back for that scene.
 
 ## Scene types
@@ -47,11 +54,29 @@
 | `doc` | 10 | `heading`, `rows` [[mark, text]] where mark is `" "` kept, `"-"` removed or `"+"` added, `note`, `tag`, optional `sub` | A document being rewritten line by line |
 | `compare` | 6-8 | `left`, `right`: `label`, `value`, `items` | Before and after |
 | `shot` | 6 | `image` (file in the video or brand folder), `focus` [x, y, width] as 0-1 fractions, `callout` | A real screenshot with a zoom |
+| `media` | 4-7 | `file` (photo or clip), optional `from` (start, in seconds), `focus` [x, y] as 0-1 (the part to keep in view), `move` (`in`, `out`, `left`, `right`, `none`), `fit: "card"`, `place` (`bottom`, `middle`, `top`), `sound` (`true`, `"low"`, `"high"`), `sub`, `credit` | A real photo or footage, filling the frame. With `sound`, the music steps back while the clip plays |
+| `gallery` | 6-8 | `items`: 2-5 photos, each a file name or `{"file","label"}` | Photos landing in a pile |
+| `model` | 6-8 | `file` (a `.glb`), optional `items` (2-3 short facts), `size` (1 is normal), `angle` in degrees, `turns` | 3D look only. The real product turning in the light |
+| `kinetic` | 1 beat or more a phrase, plus 1 | `phrases`: 3-6, one to three words each, optional `style` (`mix`, `punch`, `left`, `right`, `drop`, `flip`, or `stack` to keep them all on screen). No `lines` | The words are the picture. Strong opener or change of pace |
 | `logo` | 5-6 | `tagline`, `cta`, optional `url`, `fine` (small print) | Ending. Put price, trial and other conditions in `fine` and hold it long enough to read |
+
+**Twelve more types** are in `SCENES_MORE.md`: `offer`, `countdown`, `people`, `messages`, `notify`, `timeline`, `faq`, `race`, `map`, `slider`, `code`, `review`.
 
 In 3D, `steps` become flying tiles, `counter` a gold dial, `approve` a switch, `chart` solid bars, `layers` floating slabs, `logo` a ringed mark (with liquid drops when `finish` is `glass`). `app`, `chat` and the other types get ribbons and a ring.
 
-Example of every type: `examples/projects/nimbrel/all-scenes`.
+Examples: `nimbrel/all-scenes`, `kettlo/new-scenes`, `kettlo/more-scenes` and `kettlo/effects` in `examples/projects/`.
+
+## Photos, clips and 3D models
+Put them in `workspace/projects/<brand>/<video>/media/` and use the file name. The brand's folder and its `assets/` also work. Originals are never changed.
+
+- Photos: JPG, PNG, WebP. Save iPhone HEIC photos as JPG first. At least 1080 px wide.
+- Clips: MP4, MOV or WebM. Trimmed, turned upright and cropped to fill the frame automatically, so set `focus` if the subject is off-centre. A clip shorter than its scene holds its last frame.
+- 3D: one `.glb` file with everything inside. Do not use Draco compression.
+- Use only material the person owns or is allowed to use. Put a required credit in `credit`.
+- Look at each photo or clip yourself before writing words over it, and keep words off faces and the product.
+
+## Hindi and other Indian languages
+Write normally: `"lines": ["थकान?", "*एक कप काफी है।*"]`. Hindi, Marathi and Nepali work as installed, and mix freely with English and ₹. For Bengali, Gujarati, Gurmukhi, Kannada, Malayalam, Odia, Tamil and Telugu, the first build names one free font to install. Arabic, Urdu, Chinese, Japanese, Korean and Thai are not supported yet. Have a native speaker read the words before publishing.
 
 ## Several openings from one storyboard
 The first seconds decide who stays, so it is worth testing 3 to 5. Keep the main one as the first scene and list the others:
@@ -62,6 +87,8 @@ The first seconds decide who stays, so it is worth testing 3 to 5. Keep the main
     ]
 
 `stills <video> --openings` shows them, `final <video> --openings` makes one video for each, and `--opening question` makes just that one. Change only the opening, so the result tells you which one worked. Each opening is a full render, so allow the time.
+
+One storyboard for many people, products or cities: `BATCH.md`.
 
 ## Small print
 Put conditions in the last scene's `fine`. That scene then ends above 1152 px, because apps cover the bottom 40% of a video that carries conditions.

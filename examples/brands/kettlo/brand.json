@@ -1,0 +1,16 @@
+{
+  "name": "Kettlo",
+  "demo": true,
+  "url": "kettlo.example",
+  "source": "Invented for the demo. Not a real company.",
+  "product": "physical",
+  "tone": "warm, short, a little cheeky",
+  "bannedWords": [],
+  "logo": "assets/logo.svg",
+  "colors": { "dark": "#2A1510", "light": "#FFF6EA", "brand": "#C4511F", "bright": "#F08A4B", "accent": "#F2B441" },
+  "fonts": { "display": "Outfit", "body": "Outfit", "ui": "Outfit" },
+  "weights": { "display": 700, "body": 500, "ui": 500 },
+  "tracking": -0.02,
+  "shape": "circle",
+  "radius": 28
+}

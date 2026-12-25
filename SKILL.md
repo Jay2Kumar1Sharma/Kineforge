@@ -1,6 +1,6 @@
 ---
 name: kineforge
-description: Turns a rough idea or a website into a finished motion-graphics video (MP4) with original music, in 2D or 3D. Use whenever someone wants a video ad, reel, short, launch film, product promo, event invite, offer, announcement, customer quote or animated explainer for a brand, product, event or project, asks to turn a website or idea into a video, or wants to change a video made with Kineforge or trim, resize, join or re-score an MP4. Not for filmed footage or AI-generated live-action clips.
+description: Turns a rough idea or a website into a finished motion-graphics video (MP4) with original music, in 2D or 3D. Use whenever someone wants a video ad, reel, short, launch film, product promo, event invite, offer, announcement, customer quote or animated explainer for a brand, product, event or project, in English, Hindi or a mix, asks to turn a website, idea, photos, clips or a 3D product into a video, wants many versions from a list, or wants to change a video made with Kineforge or trim, resize, join or re-score an MP4. Not for editing long footage or making AI live-action films.
 license: MIT
 ---
 
@@ -33,3 +33,5 @@ If the working folder is temporary, also give the person their `workspace/` as a
 - Invented numbers, quotes or customers. Every claim needs a source.
 - Redrawn or partial logos. Use the brand's complete logo file.
 - Changing colours or theme halfway through a film.
+- Running `make-3d` or `make-clip` without a clear yes. They download several GB. Read `agent/HEAVY.md` first.
+- An artificial voice. Music only is the default; a voice must be the person's own recording.

@@ -1,35 +1,40 @@
 # Status
 
-Version 0.2.0. Keep this file neutral and current; it is not a diary.
+Version 0.3.0. Keep this file neutral and current; it is not a diary.
 
-## New in 0.2
-- Reels for any purpose: 11 video types with their own scene order, ending and length.
-- `choose` asks at most four things and offers the rest once.
-- New scenes: `details` (date, place, facts) and `quote`.
-- Several openings from one storyboard (`--openings`).
-- Music off, and separate music and effects levels.
-- The graphics card is used if it works (`--device`), with the processor as fallback.
-- 3D is about twice as fast without a graphics card.
-- Small print stays clear of the area apps cover.
+## New in 0.3
+- **Your own material:** photos, footage with its sound, photo piles and 3D products (GLB).
+- **33 scene types**, up from 17. See `SCENES_MORE.md`.
+- **33 effects** for a scene with `fx`. See `MOTION_FX.md`.
+- **Hindi and other Indian scripts**, mixed with English and the rupee sign.
+- **Website to brand kit:** `intake --site`.
+- **Own voice** with captions, **many videos from a list**, seamless loops.
+- **Cover picture, caption and hashtags** with every video.
+- **Look check:** finds text that is hard to read, tiny, cut off or overlapping.
+- **Own animation engine** instead of GSAP, with an add-on for web pages.
+- **Optional heavy add-ons** that ask before every use.
 
-Coming from 0.1: your files in `workspace/` keep working. `placement`, `goal` and `formats` in an old `brief.json` are ignored.
+Coming from 0.2: run `npm install` again. Your files in `workspace/` keep working.
 
-## Tested on Linux
-2D and 3D, all scene types except `shot` in 3D stills, settings with auto, checks, versions, openings, sound levels, MP4 editing.
+## Tested
+- Linux, no graphics card: all scene types, 2D and 3D, Hindi, settings, batch, voice with stand-in sounds, all test suites, in Chrome.
+- Windows with an RTX 3050: one full 3D video. The graphics card drew it, and it matched the Linux version. The short engine tests passed there too.
+- The website reader on 13 home-made sites.
 
 ## Not tested yet
-- Windows and macOS, and any real graphics card.
-- `feed` and `doc` in 2D.
+- macOS.
+- The website reader on many real public sites, and captions with real speech.
 - The API-key mode with a real provider.
-- `intake --site`.
+- `make-3d` and `make-clip` with the real AI models.
+- The web add-on in Firefox, Safari, and on real phones and trackpads.
 
 ## Limits
 - Reels (9x16) only for now.
-- Only Latin letters. Hindi and other scripts need fonts that are not built in yet.
+- No Arabic, Urdu, Chinese, Japanese, Korean or Thai on screen yet.
+- The look check cannot read words drawn inside the 3D world.
 - Product screens are simplified rebuilds. Label them "Example", and prefer real screenshots.
 
 ## Ideas for later
-- Natural voiceover with timed captions
-- Hindi and other languages
-- Photos, short clips and 3D product models
-- Scenes for people, prices and maps
+- A visual editor
+- Natural voiceover
+- Style packs and free stock clips

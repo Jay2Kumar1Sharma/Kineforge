@@ -1,0 +1,15 @@
+/* captions for a recorded voice. White on near-black, so they can be read over anything */
+.cap{position:absolute;left:120px;width:768px;z-index:900;pointer-events:none;font-family:var(--fd);font-weight:var(--wd);font-size:70px;line-height:1.14;letter-spacing:-.01em;word-spacing:.1em;color:#fff}
+.cap p{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;visibility:hidden}
+.cap-in{display:block;max-width:100%;text-wrap:balance}
+.cap-w{--on:0;display:inline-block;position:relative;color:color-mix(in srgb,var(--cap-hi) calc(var(--on)*100%),#fff)}
+.cap-line,.cap-karaoke{font-size:56px}
+.cap-line .cap-in,.cap-karaoke .cap-in{background:rgba(10,10,12,.84);border-radius:26px;padding:14px 26px 18px}
+.cap-karaoke .cap-w{color:#fff;padding:0 .1em;margin:0 -.1em;z-index:1}
+.cap-karaoke .cap-w::before{content:"";position:absolute;inset:.02em -.03em -.04em;border-radius:14px;background:var(--cap-hi);opacity:var(--on);z-index:-1}
+.cap-karaoke .cap-w{color:color-mix(in srgb,#0a0a0c calc(var(--on)*100%),#fff)}
+.cap-pop{text-shadow:0 0 5px rgba(8,8,10,.9),0 6px 22px rgba(8,8,10,.65)}
+.cap-pop .cap-w{-webkit-text-stroke:15px #0a0a0c;paint-order:stroke fill;stroke-linejoin:round}
+.indic .cap{letter-spacing:0;line-height:1.4;font-size:60px}.indic .cap-line,.indic .cap-karaoke{font-size:50px}
+/* scenes with small print set their own height; with captions they keep to the space that is left */
+.has-cap .has-fine .safe{height:var(--sh)!important}

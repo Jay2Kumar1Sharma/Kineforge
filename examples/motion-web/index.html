@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kineforge Motion Workshop</title>
+  <link rel="stylesheet" href="workshop.css">
+  <script defer src="../../engine/motion.js"></script>
+  <script defer src="../../engine/motion-web.js"></script>
+  <script defer src="../../engine/motion-fx.js"></script>
+  <script defer src="workshop.js"></script>
+</head>
+<body>
+  <header class="hero" data-area="13">
+    <nav class="shell" aria-label="Workshop">
+      <a href="#top" class="wordmark">Kineforge</a>
+      <div><a href="#timeline">Timeline</a><a href="#input">Input</a><a href="#tools">Tools</a></div>
+    </nav>
+    <div class="hero-inner shell" id="top">
+      <div>
+        <h1>Motion<br>Workshop</h1>
+        <p>Scrub timelines, reshape paths and move the page with a wheel, finger or pen.</p>
+        <a class="action" href="#timeline">Open the timeline</a>
+      </div>
+      <div class="hero-graphic" aria-hidden="true">
+        <i class="ring-sketch"></i><i class="ring-sketch inner"></i>
+        <i class="form form-one"></i><i class="form form-two"></i><i class="form form-three"></i>
+        <i class="cross"></i>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="shell workshop" id="timeline" aria-label="Timeline and graphics">
+      <article class="card span-two" data-area="3">
+        <h2>Seek a repeating timeline</h2>
+        <p>The blue block repeats a seeded move. The small block combines a slide with an independent offset.</p>
+        <div class="stage timeline-stage" aria-hidden="true"><i id="timing-block"></i><i id="offset-block"></i></div>
+        <div class="controls" aria-label="Timeline controls">
+          <button type="button" data-jump="0" aria-pressed="false">Start</button>
+          <button type="button" data-jump="1" aria-pressed="false">First pass</button>
+          <button type="button" data-jump="3" aria-pressed="false">Repeat</button>
+          <button type="button" id="play-timing">Play</button>
+          <button type="button" id="show-tools">Inspector</button>
+        </div>
+      </article>
+      <article class="card contrast" data-area="1">
+        <h2>Browser support</h2>
+        <p>Check which features your browser provides. The timeline can still run when these features are missing.</p>
+        <dl id="browser-features"></dl>
+      </article>
+      <article class="card" data-area="2">
+        <h2>Resize and measure</h2>
+        <p>The block stays at the same time while its percentage-based move is measured again.</p>
+        <div class="stage measured"><div id="responsive-sample"><i id="measure-block"></i></div></div>
+        <label class="range">Container width <input type="range" id="resize-sample" min="40" max="100" value="85"></label>
+      </article>
+      <article class="card" data-area="4">
+        <h2>Morph and draw SVG</h2>
+        <p>The outline keeps its handles and the strokes appear in order.</p>
+        <svg class="stage drawing" viewBox="0 0 280 125" aria-label="Morphing outline and two drawing strokes">
+          <path id="morph-path" d="M25 85C5 20 110 10 112 60C112 110 60 117 25 85Z"/>
+          <path id="stroke-path" d="M151 35Q198 5 248 35M151 79Q203 127 250 78"/>
+        </svg>
+        <label class="range">Seek <input type="range" id="seek-svg" min="0" max="100" value="30"></label>
+      </article>
+      <article class="card" data-area="5">
+        <h2>Text that keeps its shape</h2>
+        <div class="stage text-stage"><p id="line-sample"><span lang="hi">बड़ी छूट</span> · New words move at the pace of your page.</p></div>
+        <div class="controls"><button type="button" id="move-text">Animate lines</button><button type="button" id="scramble-text">Scramble</button></div>
+      </article>
+      <article class="card" data-area="6">
+        <h2>Blend CSS values</h2>
+        <p>A gradient with mixed-unit stops and a hint changes with an off-axis rotation.</p>
+        <div class="stage style-stage" aria-hidden="true"><i id="style-block"></i></div>
+        <label class="range">Seek <input type="range" id="seek-style" min="0" max="100" value="45"></label>
+      </article>
+      <article class="card" data-area="7">
+        <h2>Make bodies collide</h2>
+        <p>Two bodies bounce against each other and a sloped floor.</p>
+        <div class="stage physics-stage" aria-hidden="true"><i class="slope"></i><i class="body"></i><i class="body"></i></div>
+        <div class="controls"><button type="button" id="run-physics">Run simulation</button></div>
+      </article>
+    </section>
+    <section class="scroll-lab" data-area="8" id="scroll-workshop" aria-labelledby="scroll-title">
+      <div class="shell">
+        <h2 id="scroll-title">Turn vertical scroll sideways</h2>
+        <p>Scroll through the row. The amber card holds in place and the middle stop snaps into view.</p>
+      </div>
+      <div class="side-window"><div class="side-track">
+        <div class="side-card">Enter the row</div><div class="side-card" id="side-pin">Hold and snap</div><div class="side-card">Leave the row</div>
+      </div></div>
+    </section>
+    <section class="shell workshop" id="input" aria-label="Input and layout">
+      <article class="card" data-area="9">
+        <h2>Move a group</h2>
+        <p>Drag a selected row to move both. Focus a row and press the arrow keys to reorder it.</p>
+        <ul class="sort-list" id="outer-list">
+          <li class="selected">Amber</li><li class="selected">Cobalt</li><li>Ink</li>
+          <li class="nest">More swatches<ul class="sort-list"><li>Paper</li><li>Olive</li></ul></li>
+        </ul>
+      </article>
+      <article class="card" data-area="10">
+        <h2>Pinch, drag and turn</h2>
+        <p>Pinch over the pad or use Control and the wheel. Drag the small square. Turn the layout to see its child stay on course.</p>
+        <div class="stage gesture-stage" id="gesture-pad"><div id="layout-shape"><i id="drag-tile" aria-label="Draggable square"></i></div></div>
+        <div class="controls"><button type="button" id="change-layout">Turn layout</button><output id="pinch-output" aria-live="polite">100%</output></div>
+      </article>
+      <article class="card span-two" data-area="11">
+        <h2>Try the effects</h2>
+        <div class="stage effect-stage" id="effect-stage"></div>
+        <div class="controls">
+          <label for="effect-choice">Effect</label>
+          <select id="effect-choice">
+            <option value="wave">Wave</option><option value="bounceIn">Bounce in</option><option value="neon">Neon</option>
+            <option value="liquid">Liquid</option><option value="extrude">Extrude</option><option value="flipBoard">Flip board</option>
+            <option value="parallax">Parallax</option><option value="scanLines">Scan lines</option><option value="vignette">Vignette</option>
+            <option value="orbit">Orbit</option><option value="ring">Ring</option>
+          </select>
+          <button type="button" id="run-effect">Play effect</button>
+        </div>
+      </article>
+      <article class="card span-two" id="tools" data-area="12">
+        <h2>Edit a path or easing curve</h2>
+        <p>Drag a handle or focus it and use the arrow keys. A curve preview follows the last valid edit.</p>
+        <div class="edit-grid">
+          <svg viewBox="0 0 260 140" aria-label="Two editable paths">
+            <path class="edit-path" d="M25 90C70 20 110 20 130 80S205 122 230 40"/>
+            <path class="edit-path second" d="M25 110Q135 5 230 100"/>
+          </svg>
+          <svg viewBox="0 0 260 140" aria-label="Editable easing curve">
+            <path id="easing-path" d="M25 110C75 110 130 20 230 20"/>
+            <circle id="curve-dot" cx="25" cy="110" r="5"/>
+          </svg>
+        </div>
+        <div class="controls"><button type="button" id="open-editors">Edit paths</button><button type="button" id="open-curve">Edit easing</button><button type="button" id="try-easing">Preview easing</button></div>
+        <details><summary>Use Motion in a component</summary><ul>
+          <li>Vue uses <code>useVueMotion</code> with mounted and unmount hooks.</li>
+          <li>Svelte uses <code>useSvelteMotion</code> with <code>onMount</code>.</li>
+          <li>Next uses <code>motionNextHooks</code> in a Client Component.</li>
+        </ul></details>
+      </article>
+    </section>
+  </main>
+  <footer class="shell"><a href="../../agent/MOTION.md">Core guide</a> <a href="../../agent/MOTION_WEB.md">Web guide</a> <a href="../../agent/MOTION_FX.md">Effects guide</a></footer>
+</body>
+</html>

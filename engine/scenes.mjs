@@ -16,7 +16,17 @@ export const line = (text) => {
   }).join(' ') + `</span>`;
 };
 export const lines = (a = [], cls = 'head') => a.length ? `<h2 class="${cls}">${a.map(line).join('')}</h2>` : '';
+// letters for typing effects. Hindi and other scripts join letters, so they are split where a reader would, never inside a joined sign
+const letters = t => [...new Intl.Segmenter('hi', { granularity: 'grapheme' }).segment(String(t))].map(x => x.segment);
+// a safe name for a copied file. Names that had to change (spaces, Hindi, folders) get a short code, so two different files never end up as one
+export const web = f => { const s = String(f).replace(/^(\.?[\\/])+/, ''), n = s.replace(/[^\w.-]+/g, '_'); let h = 5381; for (const c of s) h = (h * 33 ^ c.codePointAt(0)) >>> 0; return n === s && !/^logo\.|\.\./i.test(n) ? n : h.toString(36) + '_' + n.slice(-40); };
+// the few words the templates add themselves, in the language of the scene
+const own = (s, w) => /[\u0900-\u097F]/.test(JSON.stringify(s)) ? { Status: 'स्थिति', Example: 'उदाहरण' }[w] : w;
+const isClip = f => /\.(mp4|mov|webm|mkv|m4v|avi)$/i.test(f || '');
 const cursor = `<svg class="cursor" viewBox="0 0 40 48"><path d="M4 2l30 26-14 2 8 14-7 3-7-14-10 9z" fill="var(--accent)" stroke="var(--dark)" stroke-width="2.5" stroke-linejoin="round"/></svg>`;
+
+// the picture inside a "media" scene; the renderer needs a clip's start and length, which build.mjs fills in
+const tag = s => isClip(s.file) ? `<video class="mm" id="v-${s.id}" src="assets/${s.id}.mp4" muted playsinline data-media-start="0" data-clip></video>` : `<img class="mm" src="assets/${web(s.file)}" alt="" style="object-position:${(s.focus || [.5, .5]).map(x => x * 100 + '%').join(' ')}">`;
 
 export const scenes = {
   headline: {
@@ -26,7 +36,7 @@ export const scenes = {
   },
   chat: {
     html: s => `${lines(s.lines)}<div class="card chat"><div class="bar"><i></i><i></i><i></i><span>${esc(s.window)}</span></div>
-      <div class="bubble me"><span class="ghost">${esc(s.message)}</span><span class="typed">${[...s.message].map(ch => `<b>${esc(ch)}</b>`).join('')}</span></div>
+      <div class="bubble me"><span class="ghost">${esc(s.message)}</span><span class="typed">${letters(s.message).map(ch => `<b>${esc(ch)}</b>`).join('')}</span></div>
       <div class="bubble it"><img src="assets/logo" alt=""><span>${esc(s.reply)}</span><em class="dots">${'<u></u>'.repeat(s.dots || 6)}</em></div></div>`,
     play(s, el, tl, t, c, H) {
       const ch = el.querySelectorAll('.typed b'), n = ch.length, skip = c.first ? Math.floor(n * .3) : 0;
@@ -65,7 +75,7 @@ export const scenes = {
   approve: {
     html: (s, c) => `${lines(s.lines)}<div class="card appr"><div class="top"><b>${esc(s.card.title)}</b><span class="tag">${esc(s.card.tag)}</span></div>
       ${s.card.rows.map(r => `<div class="row"><span>${esc(r[0])}</span><b>${esc(r[1])}</b></div>`).join('')}
-      <div class="row"><span>Status</span><span class="state"><b class="s0">${esc(s.card.before)}</b><b class="s1">${esc(s.card.after)}</b></span></div>
+      <div class="row"><span>${esc(s.card.status || own(s, 'Status'))}</span><span class="state"><b class="s0">${esc(s.card.before)}</b><b class="s1">${esc(s.card.after)}</b></span></div>
       <div class="btn"><i></i><span>${esc(s.card.button)}</span></div>${cursor}</div>${s.note ? `<p class="note">${esc(s.note)}</p>` : ''}${c.look === '3d' ? '<div class="slot"></div>' : ''}`,
     play(s, el, tl, t, c, H) {
       H.words(el.querySelectorAll('.head .wi'), t, c); H.up(el.querySelector('.card'), t + c.B * .5); H.soft(el.querySelector('.note'), t + c.B * 1.2);
@@ -82,7 +92,7 @@ export const scenes = {
   app: {
     html: (s, c) => `${lines(s.lines)}<div class="stage"><div class="card appw"><div class="bar"><i></i><i></i><i></i><span>${esc(s.window)}</span></div>
       <h3>${esc(s.heading)}</h3><div class="chips">${(s.chips || []).map(x => `<span>${esc(x)}</span>`).join('')}</div>
-      <div class="ask"><div class="txt"><span class="ghost">${esc(s.message)}</span><span class="typed">${[...s.message].map(ch => `<b>${esc(ch)}</b>`).join('')}</span></div><div class="send"><i></i><svg viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg></div></div>
+      <div class="ask"><div class="txt"><span class="ghost">${esc(s.message)}</span><span class="typed">${letters(s.message).map(ch => `<b>${esc(ch)}</b>`).join('')}</span></div><div class="send"><i></i><svg viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg></div></div>
       <div class="flow">${(s.stages || []).map(x => `<div><i></i><span>${esc(x)}</span></div>`).join('')}</div></div></div>`,
     play(s, el, tl, t, c, H) {
       const B = c.B, w = el.querySelector('.appw'), ask = el.querySelector('.ask'), ch = [...el.querySelectorAll('.typed b')], st = el.querySelectorAll('.flow div'), send = el.querySelector('.send'), k = t + c.d - B * 3;
@@ -123,7 +133,7 @@ export const scenes = {
     cues: (s, c) => [...s.items.map((x, i) => ({ at: c.B * (1 + i * .5), s: 'tick', p: i })), { at: c.d - c.B * 2, s: 'whoosh' }],
   },
   feed: {
-    html: (s, c) => `${lines(s.lines)}<div class="stage"><div class="phone"><div class="scr"><div class="ph"><img src="assets/logo" alt=""><span>${esc(s.tag || 'Example')}</span></div><h3>${esc(s.heading)}</h3>
+    html: (s, c) => `${lines(s.lines)}<div class="stage"><div class="phone"><div class="scr"><div class="ph"><img src="assets/logo" alt=""><span>${esc(s.tag || own(s, 'Example'))}</span></div><h3>${esc(s.heading)}</h3>
       ${s.cards.map((x, i) => `<div class="job"><div class="r1"><div class="score"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="25"/><circle class="arc" cx="30" cy="30" r="25" pathLength="100" style="stroke-dasharray:${x.score / 5 * 100} 200"/></svg><b>${esc(x.score)}</b></div><div><strong>${esc(x.title)}</strong><p>${esc(x.meta)}</p></div></div>
         <div class="r2"><span class="flag">${esc(x.flag)}</span><div class="go">${i ? '' : `<i></i>`}<em class="g0">${esc(s.button)}</em>${i ? '' : `<em class="g1">${esc(s.done)}</em>`}</div></div>${i ? '' : `<div class="flow">${s.stages.map(q => `<div><i></i><span>${esc(q)}</span></div>`).join('')}</div>`}</div>`).join('')}</div>${cursor}</div></div>`,
     play(s, el, tl, t, c, H) {
@@ -144,7 +154,7 @@ export const scenes = {
     cues: (s, c) => [{ at: .05, s: 'whoosh' }, { at: c.B * 3.8, s: 'whoosh' }, { at: c.B * 5.5, s: 'click' }, ...s.stages.map((x, i) => ({ at: c.B * (5.9 + i * .8), s: 'tick', p: i })), { at: c.B * (6 + s.stages.length * .8), s: 'chime' }],
   },
   doc: {
-    html: s => `${lines(s.lines)}${s.sub ? `<p class="sub">${esc(s.sub)}</p>` : ''}<div class="stage"><div class="card paper"><div class="top"><b>${esc(s.heading)}</b><span class="tag">${esc(s.tag || 'Example')}</span></div>${s.rows.map(r => `<div class="dl ${r[0] === '+' ? 'add' : r[0] === '-' ? 'cut' : ''}"><u>${r[0] === ' ' ? '' : r[0] === '-' ? '−' : '+'}</u><span><s>${esc(r[1])}</s></span></div>`).join('')}${s.note ? `<p class="note">${esc(s.note)}</p>` : ''}</div></div>`,
+    html: s => `${lines(s.lines)}${s.sub ? `<p class="sub">${esc(s.sub)}</p>` : ''}<div class="stage"><div class="card paper"><div class="top"><b>${esc(s.heading)}</b><span class="tag">${esc(s.tag || own(s, 'Example'))}</span></div>${s.rows.map(r => `<div class="dl ${r[0] === '+' ? 'add' : r[0] === '-' ? 'cut' : ''}"><u>${r[0] === ' ' ? '' : r[0] === '-' ? '−' : '+'}</u><span><s>${esc(r[1])}</s></span></div>`).join('')}${s.note ? `<p class="note">${esc(s.note)}</p>` : ''}</div></div>`,
     play(s, el, tl, t, c, H) {
       const B = c.B; H.words(el.querySelectorAll('.head .wi'), t, c); H.soft(el.querySelector('.sub'), t + B);
       tl.fromTo(el.querySelector('.paper'), { rotationX: -72, rotationZ: -10, y: 700, z: -500, autoAlpha: 0 }, { rotationX: 0, rotationZ: 0, y: 0, z: 0, autoAlpha: 1, duration: B * 2.4, ease: 'expo.out' }, t + B * .3);
@@ -165,7 +175,7 @@ export const scenes = {
     cues: (s, c) => [{ at: c.B, s: 'hit' }, ...(s.rows || []).map((r, i) => ({ at: c.B * (1.7 + i * .6), s: 'tick', p: i }))],
   },
   quote: {
-    html: s => `${lines(s.lines)}<div class="card quo"><svg class="qm" viewBox="0 0 60 44"><path d="M0 44V26C0 10 9 2 24 0l3 7C18 10 14 15 14 21h12v23zM33 44V26C33 10 42 2 57 0l3 7c-9 3-13 8-13 14h12v23z"/></svg><p class="say">${String(s.quote).split(' ').map(w => `<span>${esc(w)}</span>`).join(' ')}</p><div class="by">${s.image ? `<img src="assets/${esc(s.image.split('/').pop())}" alt="">` : ''}<div><b>${esc(s.who)}</b>${s.role ? `<span>${esc(s.role)}</span>` : ''}</div></div></div>`,
+    html: s => `${lines(s.lines)}<div class="card quo"><svg class="qm" viewBox="0 0 60 44"><path d="M0 44V26C0 10 9 2 24 0l3 7C18 10 14 15 14 21h12v23zM33 44V26C33 10 42 2 57 0l3 7c-9 3-13 8-13 14h12v23z"/></svg><p class="say">${String(s.quote).split(' ').map(w => `<span>${esc(w)}</span>`).join(' ')}</p><div class="by">${s.image ? `<img src="assets/${web(s.image)}" alt="">` : ''}<div><b>${esc(s.who)}</b>${s.role ? `<span>${esc(s.role)}</span>` : ''}</div></div></div>`,
     play(s, el, tl, t, c, H) {
       const w = el.querySelectorAll('.say span'), gap = Math.min(.16, (c.d - c.B * 4) / w.length); H.words(el.querySelectorAll('.head .wi'), t, c); if (!c.first) H.up(el.querySelector('.card'), t + c.B * .3);
       tl.fromTo(el.querySelector('.qm'), { scale: 0, rotation: -20 }, { scale: 1, rotation: 0, duration: .5, ease: 'back.out(2)' }, t + c.B * .5);
@@ -186,7 +196,7 @@ export const scenes = {
     cues: (s, c) => [{ at: c.d / 2, s: 'hit' }],
   },
   shot: {
-    html: s => `${lines(s.lines)}<div class="shot"><div class="cam"><img src="${s.image ? 'assets/' + esc(s.image.split('/').pop()) : ''}" alt="" data-placeholder="${s.image ? '' : 'yes'}"></div></div>${s.callout ? `<div class="call"><i></i>${esc(s.callout)}</div>` : ''}`,
+    html: s => `${lines(s.lines)}<div class="shot"><div class="cam"><img src="${s.image ? 'assets/' + web(s.image) : ''}" alt="" data-placeholder="${s.image ? '' : 'yes'}"></div></div>${s.callout ? `<div class="call"><i></i>${esc(s.callout)}</div>` : ''}`,
     play(s, el, tl, t, c, H) {
       H.words(el.querySelectorAll('.head .wi'), t, c); H.up(el.querySelector('.shot'), t + c.B * .5);
       const [x, y, w] = s.focus || [.25, .25, .5], z = Math.min(1 / w, 2.4);
@@ -194,6 +204,44 @@ export const scenes = {
       H.pop(el.querySelector('.call'), t + c.B * 3);
     },
     cues: (s, c) => [{ at: c.B * 2, s: 'whoosh' }, { at: c.B * 3, s: 'pop' }],
+  },
+  kinetic: { // the words are the picture: each phrase lands on the beat
+    html: s => `<div class="kin k-${s.style || 'mix'}">${s.phrases.map(x => `<div class="kp"><span class="kt" data-fill>${line(x)}</span></div>`).join('')}</div>`,
+    play(s, el, tl, t, c, H) {
+      const P = [...el.querySelectorAll('.kp')], n = P.length, stack = s.style === 'stack', gap = (c.d - c.B * (stack ? 1.5 : 1)) / n, D = Math.min(.55, gap * .85), E = { duration: D, ease: 'spring(.2)', blur: .8 };
+      const IN = { punch: [{ scale: 2.1, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: D * .8, ease: 'spring(.2)', blur: .5 }], left: [{ xPercent: -115, rotation: -7, autoAlpha: 1 }, { xPercent: 0, rotation: 0, autoAlpha: 1, ...E }], right: [{ xPercent: 115, rotation: 7, autoAlpha: 1 }, { xPercent: 0, rotation: 0, autoAlpha: 1, ...E }], drop: [{ y: -1300, scaleY: 1.7, autoAlpha: 1 }, { y: 0, scaleY: 1, autoAlpha: 1, ...E }], flip: [{ rotationX: -95, transformPerspective: 900, autoAlpha: 1 }, { rotationX: 0, transformPerspective: 900, autoAlpha: 1, duration: D, ease: 'spring(.36)' }] };
+      const order = stack ? ['left', 'right'] : s.style && IN[s.style] ? [s.style] : ['punch', 'left', 'flip', 'right', 'drop'];
+      P.forEach((p, i) => {
+        const at = t + i * gap, [a, b] = IN[order[i % order.length]]; if (i || !c.first) tl.set(p, { autoAlpha: 0 }, 0); // unseen until its beat
+        if (i || !c.first) tl.fromTo(p, a, b, at); // the first phrase of the film is already there on frame one
+        if (!stack) { if (i < n - 1) { tl.to(p, { scale: 1.07, duration: gap, ease: 'none' }, at + (i || !c.first ? D : 0)); tl.set(p, { autoAlpha: 0 }, t + (i + 1) * gap); } else tl.to(p, { scale: 1.05, duration: Math.max(.1, c.d - i * gap - D), ease: 'none' }, at + D); }
+      });
+    },
+    cues: (s, c) => s.phrases.map((x, i) => ({ at: i * (c.d - c.B * (s.style === 'stack' ? 1.5 : 1)) / s.phrases.length, s: i % 2 ? 'tick' : 'hit', p: i })).slice(c.first ? 1 : 0),
+  },
+  media: { // a real photo or clip, filling the frame or in a card
+    back: s => s.fit === 'card' ? '' : `<div class="full"><div class="mcam">${tag(s)}</div></div><div class="shade ${s.place || 'bottom'}"></div>`,
+    html: s => `${s.fit === 'card' ? `<div class="shot"><div class="mcam">${tag(s)}</div></div>` : ''}<div class="mtext">${lines(s.lines)}${s.sub ? `<p class="sub">${esc(s.sub)}</p>` : ''}${s.credit ? `<p class="note">${esc(s.credit)}</p>` : ''}</div>`,
+    play(s, el, tl, t, c, H) {
+      const cam = el.querySelector('.mcam'), f = s.focus || [.5, .5], still = !!el.querySelector('img.mm'), mv = s.move || (still ? 'in' : 'none'), M = { in: [{ scale: 1.02 }, { scale: 1.16 }], out: [{ scale: 1.18 }, { scale: 1.02 }], left: [{ scale: 1.16, xPercent: 6 }, { scale: 1.16, xPercent: -6 }], right: [{ scale: 1.16, xPercent: -6 }, { scale: 1.16, xPercent: 6 }] }[mv];
+      cam.style.transformOrigin = `${f[0] * 100}% ${f[1] * 100}%`; if (M) tl.fromTo(cam, M[0], { ...M[1], duration: c.d + .4, ease: 'none' }, t - .2);
+      if (s.fit === 'card') H.up(el.querySelector('.shot'), t + c.B * .3); else if (c.look === '3d' && !c.first) for (const e of el.querySelectorAll('.full,.shade')) tl.fromTo(e, { opacity: 0 }, { opacity: 1, duration: .3, ease: 'power2.out' }, t - .02);
+      H.words(el.querySelectorAll('.head .wi'), t + (c.first ? 0 : c.B * .6), c); H.soft(el.querySelector('.sub'), t + c.B * 1.6); H.soft(el.querySelector('.note'), t + c.B * 2);
+    },
+    cues: (s, c) => c.first ? [] : [{ at: c.B * .6, s: 'tick' }],
+  },
+  gallery: { // two to five photos landing in a pile
+    html: s => `${lines(s.lines)}<div class="pile n${s.items.length}">${s.items.map((x, i) => `<figure class="ph${i}"><img src="assets/${web(x.file || x)}" alt="">${x.label ? `<figcaption>${esc(x.label)}</figcaption>` : ''}</figure>`).join('')}</div>`,
+    play(s, el, tl, t, c, H) {
+      const F = [...el.querySelectorAll('figure')], n = F.length, gap = Math.max(c.B, (c.d - c.B * 3) / n), R = [-5, 4, -3, 6, -4], X = [-5, 6, -3, 4, 0], Y = [-4, 0, 4, -2, 3]; H.words(el.querySelectorAll('.head .wi'), t, c);
+      F.forEach((f, i) => { if (i || !c.first) tl.fromTo(f, { x: i % 2 ? 1250 : -1250, y: 300, rotation: i % 2 ? 40 : -40 }, { x: X[i % 5] * 6, y: Y[i % 5] * 8, rotation: R[i % 5], duration: .75, ease: 'spring(.14)', blur: .7 }, t + c.B * .4 + i * gap); else tl.set(f, { x: X[0] * 6, y: Y[0] * 8, rotation: R[0] }, 0); if (i < n - 1) tl.to(f, { scale: .93, duration: .4, ease: 'power2.out' }, t + c.B * .4 + (i + 1) * gap); });
+    },
+    cues: (s, c) => s.items.map((x, i) => ({ at: c.B * .4 + i * Math.max(c.B, (c.d - c.B * 3) / s.items.length), s: i % 2 ? 'whoosh' : 'pop' })),
+  },
+  model: { // the real product as a 3D model, turning in the light
+    html: s => `${lines(s.lines)}<div class="slot"></div>${s.items?.length ? `<div class="tags">${s.items.map(x => `<span>${esc(x)}</span>`).join('')}</div>` : ''}`,
+    play(s, el, tl, t, c, H) { H.words(el.querySelectorAll('.head .wi'), t, c); el.querySelectorAll('.tags span').forEach((e, i) => H.pop(e, t + c.B * (2 + i))); },
+    cues: (s, c) => [{ at: 0, s: 'whoosh' }, { at: c.B, s: 'hit' }, ...(s.items || []).map((x, i) => ({ at: c.B * (2 + i), s: 'tick', p: i }))],
   },
   logo: {
     html: (s, c) => `${c.brand.wordmark ? `<div class="wm"><img src="assets/logo" alt="${esc(c.brand.name)}"${c.look === '3d' ? ' style="visibility:hidden"' : ''}></div>` : `<div class="lock"><img class="mark" src="assets/logo" alt=""><span class="name">${esc(c.brand.name)}</span></div>`}
@@ -208,3 +256,4 @@ export const scenes = {
   },
 };
 export function stepGap(s, c) { if (s.style === 'carousel') return (c.d / c.B - 2) / s.items.length; return Math.min(1, (c.d / c.B - 2.6) / s.items.length); }
+import { more } from './scenes-more.mjs'; Object.assign(scenes, more);

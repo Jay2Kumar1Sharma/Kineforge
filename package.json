@@ -6,6 +6,7 @@
     "node": ">=22.19.0"
   },
   "dependencies": {
+    "@fontsource/anek-devanagari": "^5.3.1",
     "@fontsource/archivo-black": "^5.0.0",
     "@fontsource/bricolage-grotesque": "^5.3.2",
     "@fontsource/commissioner": "^5.3.1",
@@ -20,11 +21,11 @@
     "esbuild": "^0.28.0",
     "ffmpeg-static": "^5.2.0",
     "ffprobe-static": "^3.1.0",
-    "gsap": "3.15.0",
     "hyperframes": "0.10.68",
+    "puppeteer-core": "^25.19.0",
     "three": "^0.180.0"
   },
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Turn a one-line idea into a finished motion-graphics video.",
   "license": "MIT",
   "repository": {

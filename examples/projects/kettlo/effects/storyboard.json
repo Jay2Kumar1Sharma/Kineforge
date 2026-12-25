@@ -1,0 +1,101 @@
+{
+  "title": "Effects in a storyboard",
+  "brand": "kettlo",
+  "type": "other",
+  "language": "hinglish",
+  "look": "2d",
+  "formats": [
+    "9x16"
+  ],
+  "fps": 30,
+  "bpm": 120,
+  "music": {
+    "style": "punchy"
+  },
+  "claims": [
+    {
+      "text": "All prices are invented for a made-up brand",
+      "source": "Internal demo, not for publishing"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "headline",
+      "beats": 6,
+      "lines": [
+        "चाय का",
+        "*असली स्वाद*"
+      ],
+      "sub": "One cup changes the day.",
+      "fx": "highlight"
+    },
+    {
+      "id": "hit",
+      "type": "headline",
+      "beats": 5,
+      "lines": [
+        "Cold tea?",
+        "*Never again.*"
+      ],
+      "fx": [
+        {
+          "name": "glitch",
+          "at": "2b"
+        }
+      ]
+    },
+    {
+      "id": "photo",
+      "type": "media",
+      "beats": 6,
+      "file": "stall.jpg",
+      "lines": [
+        "Made *slowly.*"
+      ],
+      "fx": [
+        "lightleak",
+        "grain"
+      ]
+    },
+    {
+      "id": "why",
+      "type": "steps",
+      "beats": 7,
+      "lines": [
+        "Three things,",
+        "*one cup.*"
+      ],
+      "items": [
+        "Fresh ginger",
+        "Whole milk",
+        "Patience"
+      ],
+      "fx": "bokeh"
+    },
+    {
+      "id": "price",
+      "type": "offer",
+      "beats": 8,
+      "lines": [
+        "This week"
+      ],
+      "item": "Ginger chai, 250 g",
+      "was": "₹1,299",
+      "now": "₹649",
+      "until": "31 January",
+      "fx": {
+        "name": "confetti",
+        "at": "3b"
+      }
+    },
+    {
+      "id": "end",
+      "type": "logo",
+      "beats": 6,
+      "tagline": "चाय, *अपने अंदाज़ में।*",
+      "cta": "Order now",
+      "fx": "ripple"
+    }
+  ]
+}

@@ -21,6 +21,7 @@ Never overwrite an explicit choice. If someone is unsure, use `auto`.
 | Setting | Choices | Auto |
 |---|---|---|
 | `audience`, `message`, `action` | Free text. `action` is what viewers should do next, or `nothing` | From the research |
+| `language` | `english`, `hindi`, `hinglish`, or another by name | Hindi if the idea is written in Hindi. Otherwise the brand kit's `language`, else English |
 | `theme` | `dark`, `light`, `brand`, `bright`, `mixed` | The brand kit's `theme`. Otherwise dark for 3D, light for 2D |
 | `glass` | `none`, `some`, `all` | Some scenes in 3D, none in 2D |
 | `music` | `sleek`, `punchy`, `bold`, `off`, or a file in the music folder | `sleek` for dark 3D, otherwise `punchy` |
@@ -32,6 +33,11 @@ Never overwrite an explicit choice. If someone is unsure, use `auto`.
 
 ## Decided by what the video needs
 Not asked: scene types and order, timing, the opening, transitions, camera, 3D objects, sound cues, small print, and which scenes get glass. `plan` lists them.
+
+**Effects on a scene** (confetti, highlight, glitch, bokeh and 29 more) are set in the storyboard with `fx`. Auto: none, except where a moment calls for one, such as confetti on an offer.
+
+## Always asked before using
+`make-3d` and `make-clip` need a lot of memory and a large download. They are never part of auto. See `HEAVY.md`.
 
 ## Always on
 Safe zone, sources for claims, complete logo, one theme per video, loudness, no black frames.

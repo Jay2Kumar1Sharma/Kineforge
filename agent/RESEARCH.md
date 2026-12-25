@@ -13,16 +13,16 @@ General findings behind this pipeline, saved so nobody has to research them twic
 ## Tools chosen
 | Job | Choice | Why | Cost | Source |
 |---|---|---|---|---|
-| Video engine | HyperFrames | HTML to MP4, Apache 2.0, no company-size limit, works with GSAP and Three.js | Free | https://github.com/heygen-com/hyperframes |
+| Video engine | HyperFrames | HTML to MP4, Apache 2.0, no company-size limit, films any page whose timeline can be moved to a given second | Free | https://github.com/heygen-com/hyperframes |
 | Alternative engine | Remotion | Mature React option | Free up to 3 people, then $25 a seat a month | https://www.wireflow.ai/blog/remotion-pricing |
-| Animation | GSAP | All plugins free, commercial use included | Free | https://gsap.com/community/standard-license/ |
+| Animation | Kineforge Motion (`engine/motion.js`) | Our own, MIT, since 0.3. It replaced GSAP, whose licence restricts visual animation tools that compete with Webflow. Compared at 161 moments across 600 elements: same motion | Free | This folder |
 | 3D | Three.js | Runs in the same page | Free | https://threejs.org |
 | Music and effects | Built in (`engine/audio.mjs`) | Original, on the beat, no licence to track | Free | |
 
 ## Music upgrades, if the built-in music is too simple
 | Option | Cost | Note | Source |
 |---|---|---|---|
-| ACE-Step 1.5 on your computer | Free, MIT | 4 GB of graphics memory is the bare minimum; about 10 GB of disk | https://ace-step.github.io/ACE-Step-1.5/en/INSTALL |
+| ACE-Step 1.5 on the PC | Free, MIT | 4 GB of graphics memory is the bare minimum; about 10 GB of disk | https://ace-step.github.io/ACE-Step-1.5/en/INSTALL |
 | Google Lyria 3.5 | $0.08 a song | Inaudible AI watermark; no free tier | https://aistudio.google.com/docs/pricing |
 | ElevenLabs Music | $0.15 a minute by API, or from $6 a month | Commercial use from the $6 plan; film and TV need its enterprise tier | https://www.reviewramble.com/models/eleven-music-v2-5 |
 | Pixabay | Free | Tracks can trigger YouTube Content ID claims | https://pixabay.com/service/faq/ |
@@ -57,7 +57,9 @@ Still unknown: the gain with a real graphics card, and everything on Windows.
 ## Other tools considered, 25 Dec 2026
 | Tool | For | Verdict |
 |---|---|---|
-| Kokoro-82M (Apache 2.0) | Voiceover | Works and is quick (2.6-4.2 s of speech in 5-8 s with no graphics card, English and Hindi), but a listener found it too artificial. Not used. Needs Python: `pip install kokoro-onnx soundfile`, then `hyperframes tts`. Sources: https://vdf.ai/blog/best-local-tts-models/ |
+| Kokoro-82M (Apache 2.0) | Voiceover | **Not used: sounds too artificial.** Quick (2.6-4.2 s of speech in 5-8 s with no graphics card, English and Hindi). Needs Python: `pip install kokoro-onnx soundfile`, then `hyperframes tts`. Sources: https://vdf.ai/blog/best-local-tts-models/ |
+| Gemini 3.8 Flash TTS (online) | Natural voice | **To try next.** Over 130 languages including Hindi. Free tier, on which Google may use the text to improve its products. Paid: $0.00225 per 10 s of speech until 31 Dec 2026, then $0.0045. Needs the user's own key. https://aistudio.google.com/docs/models/gemini-3.8-flash-tts |
+| ElevenLabs v3 (online) | Natural voice | Paid alternative. Tied with an earlier Gemini voice in one blind test. Free plan is not for commercial use. https://benchmarks.speko.ai/best-tts-apis-2026/ |
 | Qwen3-TTS (Apache 2.0) | Voice cloning | Later, if wanted. Heavier, 10 languages. https://www.assemblyai.com/blog/free-open-source-text-to-speech |
 | ACE-Step 1.5 (MIT) | Fuller music | Optional. Under 4 GB of graphics memory in its smallest setup, says the project. Not tested here. https://www.it-jim.com/blog/best-open-source-ai-music-generator/ |
 | Stable Audio 3 Small | Music without a graphics card | Backup. Free licence only under $1M yearly revenue. https://freakyjolly.com/best-local-ai-background-music-generator/ |

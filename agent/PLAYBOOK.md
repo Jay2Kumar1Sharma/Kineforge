@@ -26,7 +26,7 @@ Limits: these are correlations. The X studies cover launches, not paid ads, and 
 | Product | Look |
 |---|---|
 | Software, service, finance, education | `2d`, or `3d` for a launch or premium feel |
-| Physical product | `3d` with the real product model or photos. Needs a new scene type; see `STATUS.md` |
+| Physical product | `3d` with the real product model or photos. Use `model`, `media` or `gallery` |
 | Many quick variations to test | `2d`: renders several times faster |
 | Playful or budget brand | `2d` with bold colour |
 | Premium or technical brand | `3d` |
@@ -59,6 +59,11 @@ Not every video sells. Leave out the button when there is nothing to do next.
 - Highlight one phrase per headline, the one that carries the meaning.
 - Say what the viewer gets, not what the company feels. No hype words.
 - Music: `sleek` for calm and premium, `punchy` for general, `bold` for loud and youthful.
+
+- Real photos and footage beat drawn shapes for food, places, people and physical products. Mix them: a photo to open, words or 3D for the point.
+- `kinetic`: one to three words a phrase. Read it aloud on the beat; if you stumble, cut words.
+
+- Effects: at most one in a scene and two loud ones in a video. Each must answer "why here?".
 
 ## Testing
 Make 3 versions that differ only in the first scene. Keep the winner's hook, then test the next element.

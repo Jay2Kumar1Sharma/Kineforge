@@ -1,0 +1,272 @@
+{
+  "title": "The twelve newer scene types",
+  "brand": "kettlo",
+  "type": "other",
+  "language": "hinglish",
+  "look": "2d",
+  "formats": [
+    "9x16"
+  ],
+  "fps": 30,
+  "bpm": 120,
+  "music": {
+    "style": "punchy"
+  },
+  "claims": [
+    {
+      "text": "All prices, ratings and people are invented for a made-up brand",
+      "source": "Internal demo, not for publishing"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "deal",
+      "type": "offer",
+      "beats": 8,
+      "tone": "brand",
+      "lines": [
+        "त्योहार की",
+        "*बड़ी छूट*"
+      ],
+      "item": "अदरक चाय, 250 ग्राम",
+      "was": "₹1,299",
+      "now": "₹649",
+      "until": "31 जनवरी तक",
+      "note": "केवल ऑनलाइन ऑर्डर पर"
+    },
+    {
+      "id": "left",
+      "type": "countdown",
+      "beats": 6,
+      "tone": "light",
+      "lines": [
+        "Opens in"
+      ],
+      "units": [
+        [
+          12,
+          "days"
+        ],
+        [
+          6,
+          "hours"
+        ]
+      ]
+    },
+    {
+      "id": "who",
+      "type": "people",
+      "beats": 7,
+      "tone": "light",
+      "lines": [
+        "Meet the",
+        "*makers*"
+      ],
+      "items": [
+        {
+          "name": "Asha Menon",
+          "role": "Head of tea"
+        },
+        {
+          "name": "Leo Park",
+          "role": "Cup designer"
+        }
+      ]
+    },
+    {
+      "id": "talk",
+      "type": "messages",
+      "beats": 9,
+      "tone": "dark",
+      "with": "Kettlo",
+      "status": "online",
+      "items": [
+        [
+          "me",
+          "एक अदरक चाय?"
+        ],
+        [
+          "them",
+          "बस दस मिनट!"
+        ],
+        [
+          "me",
+          "Thanks!"
+        ]
+      ]
+    },
+    {
+      "id": "pings",
+      "type": "notify",
+      "beats": 7,
+      "tone": "brand",
+      "lines": [
+        "Your order,",
+        "*on its way.*"
+      ],
+      "items": [
+        [
+          "Order placed",
+          "Two ginger chai",
+          "9:00"
+        ],
+        [
+          "Brewing",
+          "Fresh, never powdered",
+          "9:04"
+        ],
+        [
+          "Arriving",
+          "At your desk",
+          "now"
+        ]
+      ]
+    },
+    {
+      "id": "plan",
+      "type": "timeline",
+      "beats": 9,
+      "tone": "light",
+      "lines": [
+        "The evening"
+      ],
+      "items": [
+        [
+          "6:00 pm",
+          "Doors open",
+          "Tea and snacks"
+        ],
+        [
+          "6:30 pm",
+          "Tasting"
+        ],
+        [
+          "8:15 pm",
+          "Meet the makers"
+        ]
+      ]
+    },
+    {
+      "id": "ask",
+      "type": "faq",
+      "beats": 8,
+      "tone": "bright",
+      "lines": [
+        "You asked."
+      ],
+      "question": "Can I cancel any time?",
+      "answer": "Yes. One tap in settings.",
+      "more": [
+        "Is it vegan?"
+      ]
+    },
+    {
+      "id": "rank",
+      "type": "race",
+      "kind": "bars",
+      "beats": 8,
+      "tone": "dark",
+      "lines": [
+        "Cups a day"
+      ],
+      "items": [
+        [
+          "Cardamom",
+          86
+        ],
+        [
+          "Ginger",
+          310
+        ],
+        [
+          "Plain",
+          120
+        ]
+      ],
+      "note": "Invented figures"
+    },
+    {
+      "id": "grow",
+      "type": "race",
+      "kind": "line",
+      "beats": 8,
+      "tone": "light",
+      "lines": [
+        "Six months in"
+      ],
+      "items": [
+        [
+          "Jan",
+          200
+        ],
+        [
+          "Mar",
+          310
+        ],
+        [
+          "Jun",
+          1240
+        ]
+      ],
+      "note": "Invented figures"
+    },
+    {
+      "id": "where",
+      "type": "map",
+      "beats": 9,
+      "tone": "brand",
+      "lines": [
+        "Three stops"
+      ],
+      "places": [
+        "Old Mill",
+        "Canal Walk",
+        "Studio 9"
+      ],
+      "address": "Studio 9, Canal Street"
+    },
+    {
+      "id": "wipe",
+      "type": "slider",
+      "beats": 8,
+      "tone": "light",
+      "lines": [
+        "Same cup."
+      ],
+      "before": "window.jpg",
+      "after": "stall.jpg"
+    },
+    {
+      "id": "cmd",
+      "type": "code",
+      "kind": "terminal",
+      "beats": 8,
+      "tone": "dark",
+      "lines": [
+        "One command"
+      ],
+      "code": [
+        "$ kettlo brew ginger",
+        "Ready in 3 min"
+      ]
+    },
+    {
+      "id": "stars",
+      "type": "review",
+      "beats": 8,
+      "tone": "brand",
+      "stars": 4.7,
+      "text": "It tastes like home.",
+      "who": "Priya S.",
+      "source": "Invented for the demo"
+    },
+    {
+      "id": "end",
+      "type": "logo",
+      "beats": 5,
+      "tone": "dark",
+      "tagline": "चाय, *अपने अंदाज़ में।*",
+      "cta": "Order now"
+    }
+  ]
+}
