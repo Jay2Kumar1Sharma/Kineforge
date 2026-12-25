@@ -5,18 +5,119 @@
   "language": "hinglish",
   "look": "3d",
   "theme": "dark",
-  "formats": ["9x16"],
+  "formats": [
+    "9x16"
+  ],
   "fps": 30,
   "bpm": 120,
-  "music": { "style": "punchy" },
-  "claims": [{ "text": "All prices are invented for a made-up brand", "source": "Internal demo, not for publishing" }],
+  "music": {
+    "style": "punchy"
+  },
+  "claims": [
+    {
+      "text": "All prices are invented for a made-up brand",
+      "source": "Internal demo, not for publishing"
+    }
+  ],
   "scenes": [
-    { "id": "open", "type": "media", "beats": 6, "file": "stall.jpg", "focus": [0.5, 0.6], "lines": ["थकान?", "*एक कप काफी है।*"] },
-    { "id": "words", "type": "kinetic", "beats": 7, "phrases": ["कड़क", "*अदरक*", "इलायची", "Fresh *chai*"] },
-    { "id": "pour", "type": "media", "beats": 6, "file": "pour.mp4", "from": 1, "sound": true, "lines": ["Made in front", "*of you.*"] },
-    { "id": "cup", "type": "model", "beats": 7, "file": "cup.glb", "lines": ["Your new", "*favourite cup.*"], "items": ["350 ml", "Stays hot"] },
-    { "id": "pile", "type": "gallery", "beats": 7, "items": [{ "file": "table.jpg", "label": "Home" }, { "file": "window.jpg", "label": "Work" }, { "file": "stall.jpg", "label": "Anywhere" }], "lines": ["*हर जगह* साथ"] },
-    { "id": "price", "type": "big3d", "beats": 5, "text": "₹499", "lines": ["सिर्फ़ *इस हफ़्ते*"] },
-    { "id": "end", "type": "logo", "beats": 5, "tagline": "चाय, *अपने अंदाज़ में।*", "cta": "अभी मंगाएँ" }
-  ]
+    {
+      "id": "open",
+      "type": "media",
+      "beats": 6,
+      "file": "stall.jpg",
+      "focus": [
+        0.5,
+        0.6
+      ],
+      "lines": [
+        "थकान?",
+        "*एक कप काफी है।*"
+      ]
+    },
+    {
+      "id": "words",
+      "type": "kinetic",
+      "beats": 7,
+      "phrases": [
+        "कड़क",
+        "*अदरक*",
+        "इलायची",
+        "Fresh *chai*"
+      ]
+    },
+    {
+      "id": "pour",
+      "type": "media",
+      "beats": 6,
+      "file": "pour.mp4",
+      "from": 1,
+      "sound": true,
+      "lines": [
+        "Made in front",
+        "*of you.*"
+      ]
+    },
+    {
+      "id": "cup",
+      "type": "model",
+      "beats": 7,
+      "file": "cup.glb",
+      "lines": [
+        "Your new",
+        "*favourite cup.*"
+      ],
+      "items": [
+        "350 ml",
+        "Stays hot"
+      ]
+    },
+    {
+      "id": "pile",
+      "type": "gallery",
+      "beats": 7,
+      "items": [
+        {
+          "file": "table.jpg",
+          "label": "Home"
+        },
+        {
+          "file": "window.jpg",
+          "label": "Work"
+        },
+        {
+          "file": "stall.jpg",
+          "label": "Anywhere"
+        }
+      ],
+      "lines": [
+        "*हर जगह* साथ"
+      ]
+    },
+    {
+      "id": "price",
+      "type": "big3d",
+      "beats": 5,
+      "text": "₹499",
+      "lines": [
+        "सिर्फ़ *इस हफ़्ते*"
+      ]
+    },
+    {
+      "id": "end",
+      "type": "logo",
+      "beats": 5,
+      "tagline": "चाय, *अपने अंदाज़ में।*",
+      "cta": "अभी मंगाएँ"
+    }
+  ],
+  "style": {
+    "idea": "Tea leaves opening in hot water",
+    "objects": [
+      "leaf"
+    ],
+    "arrange": "bloom",
+    "travel": "slide",
+    "words": "soft",
+    "why": "The brand sells fresh tea"
+  }
 }

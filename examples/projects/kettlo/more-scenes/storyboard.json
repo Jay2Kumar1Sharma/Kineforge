@@ -268,5 +268,19 @@
       "tagline": "चाय, *अपने अंदाज़ में।*",
       "cta": "Order now"
     }
-  ]
+  ],
+  "style": {
+    "idea": "Cups going out all day",
+    "objects": [
+      "drop",
+      "leaf"
+    ],
+    "arrange": "march",
+    "words": "pop",
+    "enters": [
+      "push",
+      "grow"
+    ],
+    "why": "A busy festival week"
+  }
 }

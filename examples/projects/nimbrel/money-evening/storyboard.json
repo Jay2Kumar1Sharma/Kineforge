@@ -102,5 +102,18 @@
         ]
       }
     }
-  ]
+  ],
+  "style": {
+    "idea": "Money kept in balance",
+    "objects": [
+      "coin"
+    ],
+    "arrange": "cradle",
+    "words": "soft",
+    "enters": [
+      "iris",
+      "grow"
+    ],
+    "why": "An evening about calm, steady money"
+  }
 }

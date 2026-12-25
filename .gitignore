@@ -7,4 +7,5 @@ stills/
 output/
 *.mp4
 !examples/projects/**/media/*.mp4
+!docs/*.mp4
 .DS_Store

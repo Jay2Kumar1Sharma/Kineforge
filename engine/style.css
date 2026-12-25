@@ -45,7 +45,7 @@ html,body{width:var(--W);height:var(--H);overflow:hidden;background:var(--dark)}
 .tag2{font-size:calc(5.4*var(--u));line-height:1.35}.tag2 .ln{white-space:normal;width:auto;max-width:calc(78*var(--u))}
 .cta{margin-top:calc(2*var(--u));background:linear-gradient(135deg,var(--bright),var(--brand));color:#fff;border-radius:99px;padding:calc(3.2*var(--u)) calc(8*var(--u));font:var(--wu) calc(5.6*var(--u)) var(--fu)}.t-brand .cta,.t-bright .cta{background:var(--light);color:var(--brand)}
 .url{font:var(--wu) calc(4.8*var(--u)) var(--fu);color:color-mix(in srgb,var(--fg) 88%,var(--hi))}
-.decor{position:absolute;width:150%;left:-25%;top:44%;opacity:.18;color:var(--hi)}
+.decor{position:absolute;width:150%;left:-25%;top:44%;opacity:.18;color:var(--hi)}.decor.idea{top:auto;bottom:3%;width:100%;left:0}
 
 /* app window */
 .stage{perspective:1500px;position:relative}.appw{transform-style:flat;padding:calc(3.6*var(--u)) calc(4*var(--u)) calc(4*var(--u));overflow:hidden}
@@ -99,3 +99,5 @@ html,body{width:var(--W);height:var(--H);overflow:hidden;background:var(--dark)}
 /* Hindi and other Indian scripts: letters hang from a line and carry signs above and below, so no tight spacing and more height */
 .indic{--tr:0em}.indic .head,.indic .kt{line-height:1.3}.indic .w{padding:.16em .05em .3em;margin:-.16em -.05em -.3em}.indic .say,.indic .appw h3,.indic .phone h3{line-height:1.42}.indic .job strong{letter-spacing:0}.indic .side strong{display:block;line-height:1.35}
 .t-dark .paper .tag,.paper .tag{color:var(--dark)}.finish-glass.t-dark .s1,.finish-glass.t-brand .s1{color:color-mix(in srgb,var(--hi) 35%,#fff)}
+
+.backdrop{position:absolute;inset:0}.no-logo img[src^="assets/logo"]{display:none}.no-logo .lock .name{font-size:calc(16*var(--u))}

@@ -1,0 +1,28 @@
+{
+  "name": "Kineforge",
+  "url": "github.com/Jay2Kumar1Sharma/Kineforge",
+  "source": "This project's own README",
+  "product": "software",
+  "tone": "clear, short, friendly",
+  "bannedWords": [],
+  "colors": {
+    "dark": "#0B1D26",
+    "light": "#F3FAF8",
+    "brand": "#0E7C86",
+    "bright": "#3AD0C4",
+    "accent": "#FFB703"
+  },
+  "fonts": {
+    "display": "Bricolage Grotesque",
+    "body": "Geist",
+    "ui": "Geist"
+  },
+  "weights": {
+    "display": 800,
+    "body": 500,
+    "ui": 600
+  },
+  "tracking": -0.02,
+  "shape": "circle",
+  "radius": 30
+}

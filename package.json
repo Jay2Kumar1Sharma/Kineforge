@@ -25,7 +25,7 @@
     "puppeteer-core": "^25.19.0",
     "three": "^0.180.0"
   },
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Turn a one-line idea into a finished motion-graphics video.",
   "license": "MIT",
   "repository": {

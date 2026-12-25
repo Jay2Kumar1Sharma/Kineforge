@@ -345,5 +345,14 @@
       "cta": "Try the demo",
       "fine": "Made-up demo brand."
     }
-  ]
+  ],
+  "style": {
+    "idea": "Savings adding up",
+    "objects": [
+      "coin"
+    ],
+    "arrange": "stack",
+    "words": "rise",
+    "why": "The brand is about money that grows by itself"
+  }
 }

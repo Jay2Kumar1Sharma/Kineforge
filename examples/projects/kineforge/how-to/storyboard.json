@@ -1,0 +1,177 @@
+{
+  "title": "What Kineforge is and how to use it",
+  "brand": "kineforge",
+  "type": "explainer",
+  "language": "english",
+  "look": "3d",
+  "theme": "dark",
+  "formats": [
+    "9x16"
+  ],
+  "fps": 30,
+  "bpm": 120,
+  "music": {
+    "style": "punchy"
+  },
+  "cover": "hook",
+  "post": {
+    "caption": "Kineforge turns a one-line idea into a finished vertical video. Free and open source.\n\ngithub.com/Jay2Kumar1Sharma/Kineforge",
+    "hashtags": [
+      "Kineforge",
+      "OpenSource",
+      "MotionGraphics",
+      "Reels"
+    ],
+    "alt": "A guide to Kineforge: install it, ask for a video, check the stills and get an MP4."
+  },
+  "claims": [
+    {
+      "text": "33 scene types, 2D and 3D, Hindi",
+      "source": "agent/STATUS.md, version 0.3.0"
+    },
+    {
+      "text": "Free, MIT licence",
+      "source": "LICENSE"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "headline",
+      "beats": 6,
+      "lines": [
+        "One line in.",
+        "*One video out.*"
+      ],
+      "sub": "Meet Kineforge. Free and open source.",
+      "fx": "highlight"
+    },
+    {
+      "id": "made",
+      "type": "gallery",
+      "beats": 8,
+      "lines": [
+        "All of these",
+        "were *typed, not drawn.*"
+      ],
+      "items": [
+        {
+          "file": "map.jpg",
+          "label": "Events"
+        },
+        {
+          "file": "offer.jpg",
+          "label": "Offers"
+        },
+        {
+          "file": "price.jpg",
+          "label": "Launches"
+        },
+        {
+          "file": "product.jpg",
+          "label": "Products"
+        }
+      ]
+    },
+    {
+      "id": "install",
+      "type": "code",
+      "kind": "terminal",
+      "window": "Step 1",
+      "beats": 9,
+      "lines": [
+        "1. *Install it once*"
+      ],
+      "code": [
+        "$ git clone <Kineforge link>",
+        "$ cd Kineforge",
+        "$ npm install",
+        "Ready."
+      ]
+    },
+    {
+      "id": "ask",
+      "type": "messages",
+      "beats": 10,
+      "lines": [
+        "2. *Ask for a video*"
+      ],
+      "with": "Your AI agent",
+      "status": "using Kineforge",
+      "items": [
+        [
+          "me",
+          "Make a 20-second reel for my website"
+        ],
+        [
+          "them",
+          "What is it for? Or shall I pick?"
+        ],
+        [
+          "me",
+          "Auto, please"
+        ]
+      ]
+    },
+    {
+      "id": "check",
+      "type": "steps",
+      "beats": 9,
+      "lines": [
+        "3. *Say yes twice*"
+      ],
+      "items": [
+        "Approve the plan",
+        "Approve the stills",
+        "Get your MP4"
+      ]
+    },
+    {
+      "id": "self",
+      "type": "code",
+      "kind": "terminal",
+      "window": "No agent? Type it",
+      "beats": 12,
+      "lines": [
+        "Or run it",
+        "*yourself*"
+      ],
+      "code": [
+        "$ node kineforge.mjs new-brand me",
+        "$ node kineforge.mjs choose me/sale",
+        "$ node kineforge.mjs write me/sale",
+        "$ node kineforge.mjs stills me/sale",
+        "$ node kineforge.mjs final me/sale"
+      ]
+    },
+    {
+      "id": "can",
+      "type": "kinetic",
+      "beats": 9,
+      "phrases": [
+        "Your *photos*",
+        "Your *voice*",
+        "*हिंदी* भी",
+        "2D or *3D*",
+        "33 *scenes*"
+      ]
+    },
+    {
+      "id": "end",
+      "type": "logo",
+      "beats": 7,
+      "tagline": "Turn an idea into *a video.*",
+      "cta": "Free on GitHub"
+    }
+  ],
+  "style": {
+    "idea": "First light: the horizon rises with every step until the video is done",
+    "world": "clean",
+    "backdrop": "horizon",
+    "travel": "rise",
+    "words": "slide",
+    "why": "Tool launches work best with quiet light and the interface in front; the rising light shows progress",
+    "source": "agent/STYLE.md"
+  },
+  "logo": false
+}

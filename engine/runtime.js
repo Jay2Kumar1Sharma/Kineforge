@@ -21,6 +21,8 @@
   const vals = [...document.querySelectorAll('.val')].map(v => [v, v.textContent]); vals.forEach(([v]) => v.textContent = v.dataset.full);
   const root = document.getElementById('main').getBoundingClientRect(), box = e => { if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.left - root.left, y: r.top - root.top, w: r.width, h: r.height }; };
   SC.forEach(s => { const el = document.getElementById('s-' + s.id); s.box = { slot: box(el.querySelector('.slot')), count: box(el.querySelector('.count')), card: box(el.querySelector('.card')), mark: box(el.querySelector('.mark')), wm: box(el.querySelector('.wm')), note: box(el.querySelector('.note')), text: box(el.querySelector('.f-card .mtext')) }; });
+  // everything a viewer reads: loose background pieces are kept out of this part of the frame
+  SC.forEach(s => { const L = [...document.querySelectorAll(`#s-${s.id} .safe *`)].filter(e => e.offsetHeight && [...e.childNodes].some(n => n.nodeType === 3 && n.data.trim())).map(box).concat([s.box.card, s.box.slot, s.box.mark, s.box.count].filter(Boolean)); if (L.length) s.box.read = { y: Math.min(...L.map(b => b.y)), y2: Math.max(...L.map(b => b.y + b.h)) }; });
   vals.forEach(([v, x]) => v.textContent = x);
   // liquid glass: a displacement map the size of each panel, strongest along its edge
   if (look === '3d') document.querySelectorAll('.finish-glass .card, .finish-glass .q').forEach((e, n) => {
@@ -32,7 +34,8 @@
   });
   const H = {
     words(els, t, c) { if (!els.length) return; if (c.first && t <= 0) return;
-      tl.fromTo(els, { yPercent: 132 }, { yPercent: 0, duration: .62, ease: 'spring(.16)', stagger: .07, blur: .7 }, t); },
+      const W = { rise: [{ yPercent: 132 }, { yPercent: 0, duration: .62, ease: 'spring(.16)', stagger: .07, blur: .7 }], drop: [{ yPercent: -132 }, { yPercent: 0, duration: .62, ease: 'spring(.3)', stagger: .06, blur: .7 }], soft: [{ autoAlpha: 0, filter: 'blur(18px)' }, { autoAlpha: 1, filter: 'blur(0px)', duration: .55, ease: 'power2.out', stagger: .07 }],
+        pop: [{ scale: .3, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: .5, ease: 'spring(.4)', stagger: .06 }], slide: [{ xPercent: 60, autoAlpha: 0 }, { xPercent: 0, autoAlpha: 1, duration: .55, ease: 'power4.out', stagger: .06, blur: .7 }], swing: [{ rotation: 14, yPercent: 120, transformOrigin: '0% 100%' }, { rotation: 0, yPercent: 0, duration: .66, ease: 'spring(.24)', stagger: .07 }] }[window.AD.words] || null; if (W) tl.fromTo(els, ...W, t); },
     up(e, t) { if (e) tl.fromTo(e, { y: 140, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .7, ease: 'spring(.2)' }, t); },
     pop(e, t) { if (e) tl.fromTo(e, { scale: .6, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: .55, ease: 'spring(.36)' }, t); },
     soft(e, t) { if (e) tl.fromTo(e, { autoAlpha: 0, filter: 'blur(10px)' }, { autoAlpha: 1, filter: 'blur(0px)', duration: .3, ease: 'power2.out' }, t); },
@@ -44,17 +47,18 @@
     if (s.accent) { // the words and cards kick on every beat, a little harder on the first beat of a bar
       const safe = el.querySelector('.safe'); for (let b = 2; b * B < s.d - .3; b++) { const at = s.t0 + b * B; tl.to(safe, { scale: Math.round(at / B) % 4 ? 1.022 : 1.034, duration: .05, ease: 'power2.out' }, at - .05); tl.to(safe, { scale: 1, duration: B * .75, ease: 'power3.out' }, at); } }
     if (s.fx) Motion.fx.scene(el, tl, s.t0, s.fx, { B, d: s.d, colors: brand.colors });
-    if (look === '3d') { if (!last) tl.fromTo(inner, { opacity: 1, filter: 'blur(0px)', scale: 1 }, { opacity: 0, filter: 'blur(14px)', scale: 1.16, duration: .22, ease: 'power3.in', immediateRender: false }, s.t0 + s.d - .24); return; }
+    if (look === '3d') { if (!last) tl.fromTo(inner, { opacity: 1, filter: 'blur(0px)', scale: 1, xPercent: 0, yPercent: 0 }, { opacity: 0, filter: 'blur(14px)', ...{ slide: { xPercent: -22 }, rise: { yPercent: 14 } }[window.AD.travel] || { scale: 1.16 }, duration: .22, ease: 'power3.in', immediateRender: false }, s.t0 + s.d - .24); return; }
     if (first) return;
-    const a = s.t0 - .2, kind = s.enter || ['wipe', 'iris', 'push', 'grow'][(i - 1) % 4], v = { duration: .5, ease: 'power3.inOut' };
+    const a = s.t0 - .2, kind = s.enter || window.AD.enters[(i - 1) % window.AD.enters.length], v = { duration: .5, ease: 'power3.inOut' };
     if (kind === 'wipe') tl.fromTo(inner, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ...v }, a);
     else if (kind === 'iris') tl.fromTo(inner, { clipPath: 'circle(0% at 50% 62%)' }, { clipPath: 'circle(125% at 50% 62%)', ...v }, a);
     else if (kind === 'grow') tl.fromTo(inner, { clipPath: 'inset(48% 40% 48% 40% round 80px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', ...v }, a);
     else { tl.fromTo(inner, { yPercent: 100 }, { yPercent: 0, ...v }, a);
       tl.to(document.querySelector('#s-' + SC[i - 1].id + ' .inner'), { yPercent: -30, ...v }, a); }
   });
-  document.querySelectorAll('.decor').forEach(d => tl.fromTo(d, { rotation: -8, xPercent: -4 }, { rotation: 8, xPercent: 4, duration: total, ease: 'none' }, 0));
-  if (window.WORLD) await window.WORLD(window.AD);
+  document.querySelectorAll('.decor.idea').forEach(d => { const s = SC.find(q => d.closest('#s-' + q.id)); d.querySelectorAll('.pc').forEach((e, i) => { e.style.transformBox = 'fill-box'; e.style.transformOrigin = '50% 100%'; tl.fromTo(e, { scale: 0 }, { scale: 1, duration: .5, ease: 'spring(.35)' }, s.t0 + .1 + (i % 12) * .05); for (let b = 2 + i % 2; b * B < s.d - .4; b += 2) { tl.to(e, { y: -26, duration: B * .45, ease: 'power2.out' }, s.t0 + b * B); tl.to(e, { y: 0, duration: B * .5, ease: 'power2.in' }, s.t0 + b * B + B * .45); } }); });
+  document.querySelectorAll('.decor:not(.idea)').forEach(d => tl.fromTo(d, { rotation: -8, xPercent: -4 }, { rotation: 8, xPercent: 4, duration: total, ease: 'none' }, 0));
+  if (window.WORLD) { await window.WORLD(window.AD).catch(e => { window.KF_FAIL = String(e?.stack || e); throw e; }); window.KF_WORLD = true; }
   if (loop) { // the last half second turns into a still of the very first frame, so the film can start again without a jump
     tl.seek(0); const from = document.getElementById('s-' + SC[0].id), copy = from.cloneNode(true), layer = document.createElement('div'), world = document.getElementById('world'); layer.className = 'loopback'; layer.setAttribute('data-layout-ignore', '');
     if (world) { const c = document.createElement('canvas'); c.width = world.width; c.height = world.height; window.dispatchEvent(new CustomEvent('hf-seek', { detail: { time: 0 } })); c.getContext('2d').drawImage(world, 0, 0); layer.append(c); }

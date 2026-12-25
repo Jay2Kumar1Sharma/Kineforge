@@ -31,6 +31,8 @@ Limits: these are correlations. The X studies cover launches, not paid ads, and 
 | Playful or budget brand | `2d` with bold colour |
 | Premium or technical brand | `3d` |
 
+The table is a starting point. The style itself (background, objects, surface, movement, colour mood, music and pace) is worked out for each video from its research: see `STYLE.md`.
+
 ## Structure by type
 The evidence above comes from adverts and product launches. Use it for those. For anything else, follow what the viewer came for.
 

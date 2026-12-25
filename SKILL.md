@@ -22,10 +22,11 @@ Read `AGENTS.md` in the copy and follow it. It gives the reading order, steps an
 
 1. **Research** the brand's website and save `research.md` with a source for every fact. Rendering is refused without it.
 2. **Settings:** ask only what `agent/OPTIONS.md` marks "asked every time", always with "auto", then offer the rest in one line. Show the plan and wait for a yes. A video may be a launch, event, offer, explainer, announcement or anything else, so do not assume it is an advert.
-3. **Storyboard**, then `check` until nothing says STOP.
-4. **Stills:** look at each one yourself, show them, and wait for a yes. This catches mistakes before the slow step.
-5. **Final render.** 3D can take 3 to 10 minutes without a graphics card, so say so first and run it in a way that will not time out. 2D is far quicker.
-6. Give the person the MP4 from the video's `output/` folder.
+3. **Style:** work out from the research how this video should look and move, and never repeat the last one by habit. Read `agent/STYLE.md`.
+4. **Storyboard**, then `check` until nothing says STOP.
+5. **Stills:** look at each one yourself, show them, and wait for a yes. This catches mistakes before the slow step.
+6. **Final render.** 3D can take 3 to 10 minutes without a graphics card, so say so first and run it in a way that will not time out. 2D is far quicker.
+7. Give the person the MP4 from the video's `output/` folder.
 
 If the working folder is temporary, also give the person their `workspace/` as a ZIP, so they can edit the video later.
 
@@ -34,4 +35,5 @@ If the working folder is temporary, also give the person their `workspace/` as a
 - Redrawn or partial logos. Use the brand's complete logo file.
 - Changing colours or theme halfway through a film.
 - Running `make-3d` or `make-clip` without a clear yes. They download several GB. Read `agent/HEAVY.md` first.
+- The same background in every video, or one that outshines the message.
 - An artificial voice. Music only is the default; a voice must be the person's own recording.

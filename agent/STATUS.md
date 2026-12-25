@@ -1,6 +1,14 @@
 # Status
 
-Version 0.3.0. Keep this file neutral and current; it is not a diary.
+Version 0.3.1. Keep this file neutral and current; it is not a diary.
+
+## New in 0.3.1
+- **No two videos alike.** Before, every 3D video had the same ribbon and gold ring. Now each video gets its own visual idea, worked out from the research (`STYLE.md`): a pyramid that grows with each scene, falling dominoes, a swinging cradle, petals opening, and more, all on the beat and built from 16 kinds of object. Or choose one of 11 backgrounds. Works in 2D and 3D. Left on auto, it avoids the backgrounds of the last five videos.
+- **Light backdrops:** soft colour, beams, a rising horizon, a grid or a stage light, alone or together with an idea. Or nothing at all behind the words.
+- **Logo optional:** `"logo": false`, or a brand kit without one, shows only the name.
+- **The message leads.** Backgrounds are dimmer, fewer and kept clear of the words.
+- A 3D background that cannot be drawn stops with a message instead of giving an empty picture.
+- To keep the old look for a video, add `"world": "ribbons"` to its storyboard.
 
 ## New in 0.3
 - **Your own material:** photos, footage with its sound, photo piles and 3D products (GLB).

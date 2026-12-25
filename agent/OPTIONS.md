@@ -23,6 +23,7 @@ Never overwrite an explicit choice. If someone is unsure, use `auto`.
 | `audience`, `message`, `action` | Free text. `action` is what viewers should do next, or `nothing` | From the research |
 | `language` | `english`, `hindi`, `hinglish`, or another by name | Hindi if the idea is written in Hindi. Otherwise the brand kit's `language`, else English |
 | `theme` | `dark`, `light`, `brand`, `bright`, `mixed` | The brand kit's `theme`. Otherwise dark for 3D, light for 2D |
+| `world` | `ribbons`, `spheres`, `blocks`, `crystals`, `embers`, `stones`, `sheets`, `shapes`, `columns`, `dots`, `clean` | The `style` worked out from the research. Without one: the brand kit's `world`, else one that suits the type and differs from your last five videos |
 | `glass` | `none`, `some`, `all` | Some scenes in 3D, none in 2D |
 | `music` | `sleek`, `punchy`, `bold`, `off`, or a file in the music folder | `sleek` for dark 3D, otherwise `punchy` |
 | `music-volume` | `low`, `normal`, `high` | `normal` |

@@ -97,5 +97,18 @@
       "cta": "Order now",
       "fx": "ripple"
     }
-  ]
+  ],
+  "style": {
+    "idea": "A small parade of effects",
+    "objects": [
+      "cone",
+      "tube",
+      "cube",
+      "ball",
+      "arch"
+    ],
+    "arrange": "march",
+    "words": "rise",
+    "why": "A playful tour"
+  }
 }

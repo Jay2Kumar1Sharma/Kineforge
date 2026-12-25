@@ -96,5 +96,20 @@
       "tagline": "A budget that talks back.",
       "cta": "Try the demo"
     }
-  ]
+  ],
+  "style": {
+    "idea": "A budget is built one block at a time",
+    "objects": [
+      "cube"
+    ],
+    "arrange": "stack",
+    "words": "rise",
+    "enters": [
+      "wipe",
+      "iris",
+      "push",
+      "grow"
+    ],
+    "why": "The product breaks a month into small checks"
+  }
 }

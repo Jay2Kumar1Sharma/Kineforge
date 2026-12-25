@@ -8,8 +8,9 @@ export function textOf(s) { return [...(s.lines || []), s.sub, s.lead, s.message
 export function review(p) {
   const { sb, brand, dir, bdir, total, B } = p, blocks = [], warns = [], S = sb.scenes, stop = m => blocks.push(m), warn = m => warns.push(m), first = S[0], last = S.at(-1);
   if (JSON.stringify([sb, brand]).includes('TODO')) stop('A "TODO" is still in the storyboard or brand kit.');
-  if (!fs.existsSync(path.join(bdir, brand.logo))) stop(`Logo missing: brands/${sb.brand}/${brand.logo}`);
+  if (brand.logo && sb.logo !== false && !fs.existsSync(path.join(bdir, brand.logo))) stop(`Logo missing: brands/${sb.brand}/${brand.logo}`);
   const rf = path.join(dir, 'research.md'), rt = fs.existsSync(rf) ? fs.readFileSync(rf, 'utf8') : ''; if (!brand.demo && !/https?:\/\/|Source:/i.test(rt)) stop('No saved research. Write research.md in the video folder with a source for each fact before rendering.');
+  const st = sb.style; if (!brand.demo && !(st?.why && (st.world || st.objects))) warn('The style was picked by the program, not worked out from the research. Add "style" with "why" and "source" (agent/STYLE.md).'); else if (st && !brand.demo && !st.idea) warn('Style: write the visual idea of this video in "idea" (agent/STYLE.md, "Find the idea").'); else if (st && !st.why) warn('Style: say in "why" what in the research led to it.');
   if (sb.targetLength && Math.abs(total - sb.targetLength) > Math.max(1.5, sb.targetLength * .08)) warn(`The film is ${total} s; you asked for ${sb.targetLength} s. Change the beats, or run "revise".`);
   const ids = S.map(s => s.id); if (new Set(ids).size < ids.length) stop('Two scenes share an id.');
   for (const s of S) { if (s.type === 'shot' && (!s.image || ![dir, bdir].some(d => fs.existsSync(path.join(d, s.image))))) stop(`Scene "${s.id}": screenshot missing.`);

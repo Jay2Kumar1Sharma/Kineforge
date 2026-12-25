@@ -10,6 +10,8 @@
 | `brand` | Folder name in `workspace/brands/` |
 | `look` | `"2d"` or `"3d"`. Same scenes either way |
 | `theme` | Optional. `"dark"`, `"light"`, `"brand"` or `"bright"` keeps one constant background and accent set for the whole film, and overrides every scene's `tone` |
+| `style` | The look worked out from the research: objects, surface, movement and why. See `STYLE.md`. Left out, the program picks a background that differs from your recent videos |
+| `logo` | Optional. `false` leaves the logo out everywhere and shows only the name. A brand kit without a `logo` does the same |
 | `formats` | `["9x16"]`. Reels only for now |
 | `fps` | 30, or 60 for smoother motion and twice the render time |
 | `bpm` | 90-140. One beat = 60 / bpm seconds |
@@ -62,7 +64,7 @@
 
 **Twelve more types** are in `SCENES_MORE.md`: `offer`, `countdown`, `people`, `messages`, `notify`, `timeline`, `faq`, `race`, `map`, `slider`, `code`, `review`.
 
-In 3D, `steps` become flying tiles, `counter` a gold dial, `approve` a switch, `chart` solid bars, `layers` floating slabs, `logo` a ringed mark (with liquid drops when `finish` is `glass`). `app`, `chat` and the other types get ribbons and a ring.
+In 3D, `steps` become flying tiles, `counter` a dial, `approve` a switch, `chart` solid bars, `layers` floating slabs, `logo` a ringed mark (with liquid drops when `finish` is `glass`). `app`, `chat` and the other types get the background objects of the video's style.
 
 Examples: `nimbrel/all-scenes`, `kettlo/new-scenes`, `kettlo/more-scenes` and `kettlo/effects` in `examples/projects/`.
 
